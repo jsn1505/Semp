@@ -93,5 +93,21 @@ window.SEMP_DATA = (() => {
     { id: 'stag', name: 'Oil shock and stagflation (hypothetical)', note: 'Imagined: an energy-price spike with sticky inflation, like the 1970s.',
       s: { tech: -40, comm: -30, disc: -40, stap: -15, hlth: -15, fin: -30, indu: -30, ener: 40, matl: 5, real: -30, util: -15, bond: -15, gold: 40, cash: 0 } },
   ];
-  return { SECTORS, INDEX, FUNDS, STOCK, SCENARIOS };
+
+  // Largest companies in each index (approximate % of the index, late 2026). Used to find the same company
+  // held directly and through funds. Only the biggest names are listed, so true overlap is a little higher.
+  const TOP = {
+    sp500:   { NVDA: 7.5, MSFT: 6.5, AAPL: 6.5, AMZN: 4, GOOGL: 4, META: 2.8, AVGO: 2.6, TSLA: 2, 'BRK.B': 1.6, JPM: 1.5, LLY: 1.3, V: 1, NFLX: .9, XOM: .9, ORCL: .8 },
+    ndx:     { NVDA: 9.5, MSFT: 8.5, AAPL: 8.5, AMZN: 5.5, AVGO: 5, GOOGL: 6, META: 3.5, TSLA: 3, NFLX: 2.5, COST: 2.3, PLTR: 2, AMD: 1.6 },
+    acwi:    { NVDA: 4.8, AAPL: 4.2, MSFT: 4, AMZN: 2.5, GOOGL: 2.6, META: 1.7, AVGO: 1.6, TSLA: 1.2, TSM: 1.2, JPM: .9, LLY: .8, 'BRK.B': .8 },
+    world:   { NVDA: 5.3, AAPL: 4.6, MSFT: 4.4, AMZN: 2.8, GOOGL: 2.9, META: 1.9, AVGO: 1.8, TSLA: 1.4, JPM: 1, LLY: .9, 'BRK.B': .9 },
+    ftse100: { AZN: 8.5, HSBA: 8, SHEL: 7.5, ULVR: 5, REL: 3, RIO: 3, BATS: 3, BP: 3, LSEG: 2.5, GSK: 2.5, BARC: 2, RR: 2.5 },
+    em:      { TSM: 10, TCEHY: 4.5, SMSN: 3.5, BABA: 2.5, HDB: 1.3, RELIANCE: 1.2 },
+    europe:  { ASML: 3.5, SAP: 2.3, NESN: 2, NOVO: 2, ROG: 1.8, AZN: 1.8, NOVN: 1.8, SHEL: 1.6, HSBA: 1.6, MC: 1.2 },
+    japan:   { TM: 4.5, SONY: 3, MUFG: 3, HTHIY: 2.5, MTU: 1.5 }
+  };
+  // Other tickers and listings for the same company
+  const ALIAS = { GOOG: 'GOOGL', 'BRK B': 'BRK.B', BRKB: 'BRK.B', 'BRK-B': 'BRK.B', TSMC: 'TSM', '2330': 'TSM', NOVOB: 'NOVO', 'NOVO-B': 'NOVO', NVO: 'NOVO', SHELL: 'SHEL', ASMLA: 'ASML', '7203': 'TM', TOYOTA: 'TM', '6758': 'SONY', SONYY: 'SONY', '0700': 'TCEHY', '005930': 'SMSN', '9988': 'BABA', HSBC: 'HSBA', AZNL: 'AZN', ULVRL: 'ULVR', UL: 'ULVR', BTI: 'BATS', GSKL: 'GSK', RIOL: 'RIO' };
+  const NAMES = { NVDA: 'Nvidia', MSFT: 'Microsoft', AAPL: 'Apple', AMZN: 'Amazon', GOOGL: 'Alphabet (Google)', META: 'Meta', AVGO: 'Broadcom', TSLA: 'Tesla', 'BRK.B': 'Berkshire Hathaway', JPM: 'JPMorgan', LLY: 'Eli Lilly', V: 'Visa', NFLX: 'Netflix', XOM: 'Exxon Mobil', ORCL: 'Oracle', COST: 'Costco', PLTR: 'Palantir', AMD: 'AMD', TSM: 'TSMC', AZN: 'AstraZeneca', HSBA: 'HSBC', SHEL: 'Shell', ULVR: 'Unilever', REL: 'RELX', RIO: 'Rio Tinto', BATS: 'British American Tobacco', BP: 'BP', LSEG: 'London Stock Exchange Group', GSK: 'GSK', BARC: 'Barclays', RR: 'Rolls-Royce', TCEHY: 'Tencent', SMSN: 'Samsung', BABA: 'Alibaba', HDB: 'HDFC Bank', RELIANCE: 'Reliance', ASML: 'ASML', SAP: 'SAP', NESN: 'Nestlé', NOVO: 'Novo Nordisk', ROG: 'Roche', NOVN: 'Novartis', MC: 'LVMH', TM: 'Toyota', SONY: 'Sony', MUFG: 'Mitsubishi UFJ', HTHIY: 'Hitachi', MTU: 'Mitsubishi UFJ' };
+  return { SECTORS, INDEX, FUNDS, STOCK, SCENARIOS, TOP, ALIAS, NAMES };
 })();
