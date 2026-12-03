@@ -313,9 +313,9 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
 <div class="drop">Drop your file to load it</div>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="semp-data.js"></script>
-<script src="semp-model.js"></script>
-<script src="semp-live.js"></script>
+<script src="semp-data.js?v=20261203b"></script>
+<script src="semp-model.js?v=20261203b"></script>
+<script src="semp-live.js?v=20261203b"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -985,7 +985,7 @@ function analyseAdv(p){
 
 function renderAdv(p){
   A=analyseAdv(p);
-  renderSectors(p);renderDiversify(p);renderRisk();renderFrontier();renderSim();buildStreet(p);
+  renderSectors(p);try{renderDiversify(p)}catch(e){console.warn(e)}renderRisk();renderFrontier();renderSim();buildStreet(p);
   const L=p.live;$('dataLine').textContent=L&&L.measured?`Risk measured from price history for ${L.measured} of ${L.n} holdings (data: ${L.provider||'Yahoo Finance'}${L.sectors?'; sector figures measured too':''}).`:window.SEMP_LIVE&&SEMP_LIVE.available===false?'Price data is off here, so risk uses built-in sector assumptions.':'';
   const top=M.K.map((k,i)=>[k,A.ex.shown[i]]).filter(([k])=>!['bond','gold','cash'].includes(k)).sort((a,b)=>b[1]-a[1])[0];
   const li=document.createElement('li');
@@ -1014,15 +1014,15 @@ function renderSectors(p){
   $('classify').querySelectorAll('input.sym').forEach(el=>el.onchange=async()=>{const h=p.holdings[+el.dataset.i],v=el.value.trim().toUpperCase();if(v&&!/^[A-Z0-9.\-^=]{1,20}$/.test(v))return;h.symbol=v||undefined;setStatus('Fetching '+(v||h.ticker)+'\u2026');await SEMP_LIVE.enrich(p);save(p);refresh(p);setStatus('')});
 }
 /* ---- risk contribution and hidden overlap ---- */
-const normT=t=>{let k=String(t||'').toUpperCase().replace(/_[A-Z]{2}_EQ$/,'').replace(/\.[A-Z]{1,2}$/,'').trim();return DATA.ALIAS[k]||k};
+const normT=t=>{let k=String(t||'').toUpperCase().replace(/_[A-Z]{2}_EQ$/,'').replace(/\.[A-Z]{1,2}$/,'').trim();return (DATA.ALIAS||{})[k]||k};
 function overlapOf(p){
   const out={};const add=(k,f,d,via)=>{const o=out[k]=out[k]||{direct:0,fund:0,via:new Set()};o[f]+=d;if(via)o.via.add(via)};
   for(const h of p.holdings){const w=h.value/A.tot,c=h.clsNow||'';
     if(c.startsWith('idx:')){let ix=c.slice(4),eq=1;
       if(/^ls\d/.test(ix)){eq=1-((h.map[M.idx.bond]||0)+(h.map[M.idx.cash]||0)+(h.map[M.idx.gold]||0));ix='acwi'}
-      const T=DATA.TOP[ix];if(T)for(const [k,v] of Object.entries(T))add(k,'fund',w*eq*v/100,h.ticker)}
-    else if(!h.isFund){const k=normT(h.ticker);if(DATA.NAMES[k]||Object.values(DATA.TOP).some(T=>T[k]))add(k,'direct',w)}}
-  return Object.entries(out).map(([k,o])=>({k,name:DATA.NAMES[k]||k,...o,total:o.direct+o.fund})).filter(r=>r.total>=.005).sort((a,b)=>b.total-a.total);
+      const T=(DATA.TOP||{})[ix];if(T)for(const [k,v] of Object.entries(T))add(k,'fund',w*eq*v/100,h.ticker)}
+    else if(!h.isFund){const k=normT(h.ticker);if((DATA.NAMES||{})[k]||Object.values((DATA.TOP||{})).some(T=>T[k]))add(k,'direct',w)}}
+  return Object.entries(out).map(([k,o])=>({k,name:(DATA.NAMES||{})[k]||k,...o,total:o.direct+o.fund})).filter(r=>r.total>=.005).sort((a,b)=>b.total-a.total);
 }
 function renderDiversify(p){
   const hs=p.holdings,n=hs.length,{H,w}=A,Hw=H.map(r=>r.reduce((s,v,j)=>s+v*w[j],0)),pv=Math.max(w.reduce((s,v,i)=>s+v*Hw[i],0),1e-12);
