@@ -18,7 +18,7 @@ html{font-synthesis-weight:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.btn,.big{font-family:var(--ui)}
 .wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
-header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 h1{font:700 clamp(56px,9vw,88px)/1 "Grenze Gotisch","Old English Text MT",serif;margin:0;letter-spacing:.01em;color:#f1dca0;text-shadow:3px 3px 0 #000,0 0 18px #d4a84a55}
 h1::first-letter{color:#e8b33c;font-size:1.22em}
 .stage{position:relative;border:4px solid #000;box-shadow:0 0 0 4px var(--line),0 18px 0 -2px #0a0b1c;background:#000;overflow:hidden}
@@ -60,10 +60,12 @@ body.dragging .drop{display:grid}
 .next{display:flex;justify-content:center;margin:26px 0 8px}.next .btn{text-decoration:none;display:inline-flex;align-items:center}
 #viewBreak>h2{margin:0 0 18px;font-size:clamp(30px,5vw,42px);line-height:1.05}
 .lead{font-size:17px;margin:0 0 14px;max-width:72ch}
+.psa{border:2px dashed #d2a843;background:#2a2410;color:#f4ecd2;padding:10px 14px;margin:0 0 18px;font-size:14px;line-height:1.45}.psa b{color:#ffd166}
 .dataline{margin-top:-14px;font-size:14px}
 .outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 16px}.outcomes .tile span:first-child{margin:0 0 4px;color:var(--ink);font-weight:600}
 .simyrs input{width:min(320px,60vw)}.simmore{margin:12px 0 4px}
 @media(max-width:600px){.outcomes{grid-template-columns:minmax(0,1fr)}}
+.intro{margin:2px auto 4px;color:var(--dim);font-size:17px;line-height:1.5;max-width:62ch}
 .resume{display:flex;justify-content:center;margin-top:14px}
 @media(max-width:520px){.topbar{gap:8px}.topbar .brand{font-size:28px}.topbar .tabs{order:3;flex-basis:100%}.topbar .tabs a{flex:1;justify-content:center}.topbar .home{margin-left:auto}}
 #results.on{display:block}
@@ -88,6 +90,11 @@ dl.kv dt{color:var(--dim)}dl.kv dd{margin:0;text-align:right;font-variant-numeri
 .brow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brow .n{text-align:right;font-variant-numeric:tabular-nums}
 .bar{height:12px;background:#0c0e22}.bar i{display:block;height:100%}
+.rcrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 9.5em;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+.rcrow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rcrow .n{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--dim)}.rcrow .n b{color:var(--ink);font-weight:600}
+.rcbars .bar{height:9px}.rcbars .bar+.bar{margin-top:2px}
+.ovl{width:100%;border-collapse:collapse;font-size:14.5px}.ovl th,.ovl td{padding:6px 4px;border-bottom:2px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.ovl th:first-child,.ovl td:first-child{text-align:left}.ovl th{color:var(--dim);font-weight:500;font-size:13px}
+@media (max-width:640px){.rcrow{grid-template-columns:minmax(0,6em) minmax(0,1fr) 8em}}
 .meter{position:relative;height:16px;background:linear-gradient(90deg,var(--bad),var(--warn) 35%,var(--crt) 70%);border:3px solid #000;margin:10px 0 4px}
 .meter i{position:absolute;top:-7px;width:6px;height:24px;background:var(--ink);border:2px solid #000;transform:translateX(-50%)}
 .mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
@@ -197,10 +204,11 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
   <div id="viewHome">
   <header>
     <h1>Semp</h1>
+    <p class="intro">This is to help you plan or check your current portfolio’s risk level and general composition. It’ll place your portfolio against the efficient frontier so you can see how much extra risk you’re taking on for the expected return, and help you visualise areas you could potentially diversify out of.</p>
   </header>
 
   <div class="stage" id="stage">
-    <canvas id="scene" width="192" height="108" role="img" aria-label="Pixel art of a curly-haired person in a wingback armchair by a roaring fire, typing at a computer on a mahogany desk beside a cup of tea and a glass of red wine, with a big window onto green hills, an antique clock and decanter over the fireplace and a vintage surfboard on the wall"></canvas>
+    <canvas id="scene" width="192" height="108" role="img" aria-label="Pixel art of a person with short curly brown hair in a green quarter-zip, sitting in a wingback armchair by a roaring fire with a brown and white spaniel lying in front of it, typing at a computer on a mahogany desk beside a green and white cup of tea and a glass of red wine, with a big window onto green hills, an antique clock and decanter over the fireplace and a vintage surfboard on the wall"></canvas>
     <canvas id="hyper" width="320" height="180" aria-hidden="true"></canvas>
     <div class="flash"></div>
     <div class="hud" aria-live="polite"><div><div id="hudStep">Reading holdings</div><div class="pbar" id="pbar"></div></div><button class="skip" id="skip">Skip</button></div>
@@ -224,6 +232,7 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
     </nav>
     <p class="meta" id="rmeta"></p>
     <p class="meta dataline" id="dataLine"></p>
+    <aside class="psa" role="note"><b>Not 100% accurate.</b> Semp's numbers are estimates. Risk comes from past prices, expected returns come from a model, and some fund breakdowns are approximate, so treat everything here as a guide, not a forecast or financial advice.</aside>
     <div id="viewStreet">
     <div class="panel street"><h2 class="sth">Take a walk down your portfolio</h2>
       <div class="stwrap"><div><div class="stcanvas"><div class="stlabels" id="stLabels" aria-hidden="true"></div><canvas id="street" width="320" height="150" tabindex="0" role="img" aria-label="A pixel street with a building for each part of your portfolio, sized by how much money is in it. Use the left and right arrow keys to walk."></canvas></div>
@@ -249,6 +258,10 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
     <div class="tiles" id="tiles"></div>
     <div class="panel"><h3>What stands out</h3><ul class="notes" id="notes"></ul></div>
     <div class="panel"><h3>Sector concentration</h3><p class="fine" style="margin:0 0 12px">Funds are looked through to the companies they hold, using published index weights (dates shown below), so an S&amp;P 500 tracker counts mostly as technology.</p><div id="sectors"></div><div id="classify" style="margin-top:14px"></div></div>
+    <div class="panel"><h3>Where your risk really comes from</h3>
+      <p class="lead">Each holding’s share of your money next to its share of your portfolio’s ups and downs. A volatile holding that moves with everything else can be a small slice of the money but a big slice of the risk.</p>
+      <div id="rc"></div><div class="legend"><span><i style="background:#e76624"></i>Share of risk</span><span><i style="background:#9cd8ff"></i>Share of money</span></div></div>
+    <div class="panel"><h3>Hidden overlap</h3><p class="fine" style="margin:0 0 12px">The same company owned directly and through your funds, added together.</p><div id="overlap"></div></div>
     <div class="panel"><h3>Where it could go</h3>
       <p class="lead" id="simLead"></p>
       <label class="yrs simyrs">Look ahead <input type="range" id="simYears" min="1" max="30" value="10" aria-describedby="simYearsOut"><output id="simYearsOut"></output></label>
@@ -325,6 +338,139 @@ const SKY=[[0,'#070b22','#141b45'],[5,'#070b22','#141b45'],[6.5,'#3d4a8f','#f4a2
 const hourNow=()=>{if(typeof window.SEMP_HOUR==='number')return window.SEMP_HOUR;const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600};
 const MAH='#6e2618',MAHL='#a3452c',MAHD='#3e140c',GOLD='#d4a84a',GL='rgba(220,235,245,.8)';
 const WX=54,WY=6,WW=48,WH=42; // window glass
+
+// ---- silver statues for the mantel (auto-shaded: lit from the top-left) ----
+const STATUE='surfer';
+const STATUES={
+ bull:['x..........','.x.xxxxx...','.xxxxxxxxx.','xxxxxxxxxxx','.xxxxxxxxx.x','..x.xxxxxx.x','..x.x...x.x.','..x.x...x.x.'],
+ bear:['.x..........','xxx..xxxx...','xxxxxxxxxxx.','oxxxxxxxxxxx','.xxxxxxxxxxx','..xx.....xx.','..xx.....xx.','..xx.....xx.'],
+ stag:['x.x.x......','.x.x.......','.xxx.......','.xxo.......','xxxx.......','..xxxxxxxx.','..xxxxxxxxx','..xxxxxxxx.','..x.x...x.x','..x.x...x.x','..x.x...x.x'],
+ horse:['.....xx....','....xxxx...','...xxoxx...','..xxxx.x...','..xxxx.....','.xxxxxx....','xx.xxxxx...','x..xxxxxx..','...xxxxxxxx','...x.....xx','...x.....x.','..xx....xx.'],
+ owl:['.x......x.','.xxxxxxxx.','xxoxxxxoxx','xxxxxxxxxx','.xxxxxxxx.','.xxxxxxxx.','.xxxxxxxx.','..xxxxxx..','..x.xx.x..'],
+ surfer:['.....xx....','.....xx....','x...xxxx..x','.xxxxxxxxx.','.....xx....','....xxxx...','...xx..xx..','..xx....xx.','xxxxxxxxxxxx']
+};
+function drawStatue(style){
+  const art=STATUES[style]||STATUES.bull,w=Math.max(...art.map(r=>r.length)),x0=10-Math.round(w/2),y0=43-art.length;
+  const at=(x,y)=>y>=0&&y<art.length&&art[y][x]&&art[y][x]!=='.';
+  art.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='.')return;
+    const col=c==='o'?'#3a3f48':!at(x,y-1)?'#f4f7fb':!at(x-1,y)?'#d6dce4':!at(x,y+1)||!at(x+1,y)?'#6e7680':'#a8b0ba';
+    R(col,x0+x,y0+y,1,1)}));
+  R('#1e1e24',4,43,13,3);R('#3a3a44',4,43,13,1);R('#14141a',4,45,13,1); // black marble plinth
+}
+// ---- surfboard designs (deck view, mounted on the wall) ----
+const BOARD='wood';
+function boardHalves(len,maxH,nose,tail){
+  const out=[];for(let i=0;i<len;i++){const f=i/(len-1);let hw=maxH;
+    const nl=nose==='pin'?.5:.42;if(f>1-nl)hw=maxH*Math.sqrt(Math.max(0,(1-f)/nl));
+    if(tail==='round'&&i<6)hw=Math.min(hw,2+Math.sqrt(i*4.2));
+    if(tail==='squash'&&i<4)hw=Math.min(hw,maxH-2+i*.6);
+    if(tail==='swallow'&&i<8)hw=Math.min(hw,maxH-1);
+    out.push(Math.round(hw))}return out}
+function paintBoard(x0,yc,halves,col,opt={}){
+  halves.forEach((hw,i)=>{if(hw<1)return;for(let y=-hw;y<=hw;y++){
+    if(opt.swallow&&i<opt.swallow&&Math.abs(y)<opt.swallow-i)continue;
+    const edge=Math.abs(y)===hw;R(col(i,y,hw,edge),x0+i,yc+y,1,1)}})}
+function drawBoard(style){
+  const br=(x,y)=>R(MAHD,x,y,3,3);
+  if(style==='wood'){ // vintage wooden longboard: glued planks, dark stringer, varnish shine
+    const H=boardHalves(68,7,'round','round');br(134,22);br(166,22);
+    paintBoard(119,16,H,(i,y,hw,e)=>e?'#6a3a1a':y===0?'#3a2010':y===-hw+1?'#e8b878':['#c8884a','#a8683a','#d89c5a','#b87a42'][((y+8)>>1)%4]);return}
+  if(style==='fish'){ // retro twin-fin fish: short, wide, swallow tail
+    const H=boardHalves(48,9,'round','swallow');R(MAHD,138,24,3,3);R(MAHD,158,24,3,3);
+    paintBoard(130,16,H,(i,y,hw,e)=>e?'#2a8a84':i>30&&i<35?'#f0c84a':Math.abs(y)<1&&i>8?'#f4f1e6':'#3fb8b0',{swallow:5});
+    R('#1f5a56',134,9,3,2);R('#1f5a56',134,22,3,2);return}
+  if(style==='short'){ // modern shortboard: pointy nose, red rails, logo
+    const H=boardHalves(56,6,'pin','squash');br(138,20);br(162,20);
+    paintBoard(124,16,H,(i,y,hw,e)=>e||Math.abs(y)===hw-1&&hw>3?'#d8343a':y===0?'#c9c2ad':'#f6f4ee');
+    R('#1a1020',150,14,3,5);R('#ffd166',151,15,1,3);return}
+  if(style==='sunset'){ // retro longboard with an orange-pink-purple fade and black pinline
+    const H=boardHalves(68,7,'round','round');br(134,22);br(166,22);
+    const grad=['#f08a3a','#f07a4a','#ea6a62','#e85a7a','#c85a92','#a252a6','#7a4ab0'];
+    paintBoard(119,16,H,(i,y,hw,e)=>e?'#1a1020':Math.abs(y)===hw-1?'#1a1020':i>60?'#f4ecd2':grad[Math.min(6,i/9|0)]);return}
+  if(style==='two'){ // two boards on a rack: a shortboard above a longboard
+    R(MAHD,132,4,2,26);R(MAHD,170,4,2,26);R(MAHL,131,12,4,2);R(MAHL,169,12,4,2);R(MAHL,131,25,4,2);R(MAHL,169,25,4,2);
+    paintBoard(128,9,boardHalves(54,4,'pin','squash'),(i,y,hw,e)=>e?'#2f6aa8':y===0?'#c9c2ad':'#f6f4ee');
+    paintBoard(119,22,boardHalves(68,5,'round','round'),(i,y,hw,e)=>e?'#c8b48a':y===0?'#8a5a2b':i>28&&i<33?'#c0392b':'#efe2c0');return}
+  // cream vintage longboard (original)
+  const SB='#efe2c0',SBD='#c8b48a',SBL='#fff7e0';
+  R(MAHD,134,22,3,3);R(MAHD,166,22,3,3);
+  for(let x=0;x<68;x++){
+    const f=x/67,half=Math.round(x<6?2+Math.sqrt(x*4.2):f<.55?7:7*Math.sqrt(Math.max(0,(1-f)/.45)));
+    if(half<1)continue;const bx=119+x;R(SBD,bx,16-half,1,half*2+1);R(SB,bx,17-half,1,half*2-1);R(SBL,bx,17-half,1,1);
+    if(x>=30&&x<34||x>=36&&x<37)R(x<34?'#c0392b':'#2a8a8a',bx,17-half,1,half*2-1);}
+  R('#8a5a2b',121,16,60,1);R('#2a8a8a',128,12,3,1);R('#2a8a8a',128,20,3,1);
+}
+
+// ---- rug styles ----
+function drawRug(style){
+  const fringe=(x,y,h)=>{for(let k=0;k<h;k+=2)R('#e8dcc0',x,y+k,2,1)};
+  if(style==='persian'){ // large red Persian with navy border, gold lines and a centre medallion
+    const x=26,y=91,w=112,hh=16;fringe(x-2,y+1,hh-1);fringe(x+w,y+1,hh-1);
+    R('#1f2f5a',x,y,w,hh);R(GOLD,x+2,y+2,w-4,hh-4);R('#7a1e26',x+3,y+3,w-6,hh-6);
+    for(let i=0;i<w-8;i+=6)R('#d4a84a',x+5+i,y+1,2,1),R('#d4a84a',x+5+i,y+hh-2,2,1);
+    const cx=x+w/2|0,cy=y+hh/2|0;for(let d=0;d<5;d++){R(d%2?GOLD:'#1f2f5a',cx-(10-d*2),cy-(4-d)+0,2*(10-d*2),2*(4-d)>0?2*(4-d):1)}
+    for(const [ox,oy] of [[x+6,y+5],[x+w-12,y+5],[x+6,y+hh-8],[x+w-12,y+hh-8]])R('#1f2f5a',ox,oy,6,3),R(GOLD,ox+2,oy+1,2,1);return}
+  if(style==='tartan'){ // green tartan with navy bands and thin red lines
+    const x=28,y=92,w=106,hh=14;fringe(x-2,y+1,hh-1);fringe(x+w,y+1,hh-1);R('#2f5d3a',x,y,w,hh);
+    for(let i=0;i<w;i+=10)R('rgba(20,30,70,.75)',x+i,y,4,hh);for(let j=0;j<hh;j+=7)R('rgba(20,30,70,.75)',x,y+j,w,3);
+    for(let i=6;i<w;i+=10)R('#b8343a',x+i,y,1,hh);for(let j=5;j<hh;j+=7)R('#b8343a',x,y+j,w,1);
+    for(let i=8;i<w;i+=20)R('#e8c860',x+i,y,1,hh);return}
+  if(style==='ovaltartan'){ // oval rug in green tartan with a braided edge
+    const cx=82,cy=99,rx=52,ry=8;
+    const tartan=(x,y)=>{const bx=(x-cx+60)%12,by=(y-cy+20)%8,vb=bx<3,hb=by<2;
+      if(bx===7||by===5)return '#b8343a';if(bx===10&&((x-cx+60)/12|0)%2===0)return '#e8c860';
+      return vb&&hb?'#1a2c48':vb||hb?'#264a4c':(x+y)%2?'#2f6a3e':'#336f42'};
+    for(let yy=-ry;yy<=ry;yy++){const half=Math.round(rx*Math.sqrt(Math.max(0,1-(yy*yy)/(ry*ry))));
+      for(let x=cx-half;x<cx+half;x++){const edge=x<cx-half+2||x>=cx+half-2||Math.abs(yy)>=ry-1;
+        R(edge?((x+yy)%3===0?'#16264a':(x+yy)%3===1?'#2f5d3a':'#b8343a'):tartan(x,cy+yy),x,cy+yy,1,1)}}
+    return}
+  if(style==='oval'){ // braided oval rag rug
+    const cx=82,cy=99,cols=['#a33a3a','#d4a84a','#3f6a8a','#e8dcc0','#5a7a3a','#7a3a5a'];
+    for(let r=0;r<7;r++){const rx=52-r*6,ry=8-r*1.1,c=cols[r%cols.length];
+      for(let yy=-Math.ceil(ry);yy<=Math.ceil(ry);yy++){const half=Math.round(rx*Math.sqrt(Math.max(0,1-(yy*yy)/(ry*ry))));if(half>0)R(c,cx-half,cy+yy,half*2,1)}}
+    for(let a=0;a<6.28;a+=.12)R('rgba(0,0,0,.25)',cx+Math.round(Math.cos(a)*46),cy+Math.round(Math.sin(a)*7),1,1);return}
+  if(style==='sheepskin'){ // fluffy sheepskin by the fire (the dog lies on it)
+    const x=30,y=89,w=52;for(let i=0;i<w;i++){const top=y+Math.round(2*Math.sin(i*.7)+(i<6||i>w-6?3:0)),bot=y+16-Math.round(2*Math.sin(i*.9+1)+(i<6||i>w-6?3:0));
+      R('#efe6d6',x+i,top,1,bot-top);R('#fffaf0',x+i,top,1,1);if(i%3===0)R('#d8cfc0',x+i,top+3+(i%5),1,2)}return}
+  if(style==='kilim'){ // rust kilim with navy bands, cream zigzags and tassels
+    const x=30,y=92,w=104,hh=14;for(let k=0;k<hh;k+=2)R('#e8dcc0',x-3,y+k,3,1),R('#e8dcc0',x+w,y+k,3,1);
+    R('#a8482a',x,y,w,hh);R('#1f2f5a',x,y+2,w,2);R('#1f2f5a',x,y+hh-4,w,2);
+    for(let i=0;i<w;i++){const z=Math.abs((i%8)-4);R('#e8dcc0',x+i,y+5+z/2|0,1,1);R('#d4a84a',x+i,y+hh-6-(z/2|0),1,1)}
+    for(let i=4;i<w;i+=16)R('#1f2f5a',x+i,y+6,4,2),R('#e8dcc0',x+i+1,y+7,2,1);return}
+  // runner (original)
+  R('#6e1f24',34,95,84,10);R(GOLD,36,97,80,1);R(GOLD,36,102,80,1);for(let x=40;x<114;x+=6)R('#a33a3a',x,99,3,2);
+}
+
+// ---- floor styles ----
+const FLOOR='walnut',RUG='ovaltartan';
+function drawFloor(style){
+  const Y=88,H=20,h=(x,y)=>((x*73856093)^(y*19349663))>>>0; // stable per-pixel noise
+  if(style==='parquet'){ // basket-weave oak parquet
+    R('#6a4224',0,Y,192,H);
+    for(let cy=Y;cy<Y+H;cy+=6)for(let cx=-((cy-Y)/6%2)*3;cx<192;cx+=6){const vert=((cx/6|0)+((cy-Y)/6|0))%2===0;
+      for(let k=0;k<2;k++){const c=['#a8743f','#93622f','#b8844b'][h(cx+k,cy)%3];
+        if(vert)R(c,cx+k*3,cy,3,6),R('#6a4224',cx+k*3,cy,1,6);else R(c,cx,cy+k*3,6,3),R('#6a4224',cx,cy+k*3,6,1)}}
+    R('#c8945a',0,Y,192,1);return}
+  if(style==='oak'){ // wide honey oak boards with staggered joints and grain
+    for(let r=0;r<5;r++){const y=Y+r*4,tone=['#b07a45','#a06c3a','#b8844f','#a8743f','#9c6836'][r];R(tone,0,y,192,4);R('#6e4422',0,y+3,192,1);
+      for(let x=(r*29)%48;x<192;x+=48)R('#6e4422',x,y,1,3);
+      for(let x=0;x<192;x+=3)if(h(x,y)%7===0)R('#c8945a',x,y+1+(h(x,r)%2),2,1)}
+    R('#d6a066',0,Y,192,1);return}
+  if(style==='stone'){ // country-house flagstones
+    R('#4a4642',0,Y,192,H);let y=Y;
+    for(const rh of [6,7,7]){let x=-(h(y,1)%9);while(x<192){const w=10+h(x,y)%12,c=['#7a756c','#6e6a62','#837d72','#736d64'][h(x,y)%4];R(c,x+1,y+1,w-1,rh-1);R('#8e887c',x+1,y+1,w-1,1);x+=w}y+=rh}
+    return}
+  if(style==='carpet'){ // green wool carpet with a big Persian rug (drawn instead of the small rug)
+    R('#2f4a3a',0,Y,192,H);for(let x=0;x<192;x+=2)for(let y=Y;y<Y+H;y+=2)if(h(x,y)%5===0)R('#365442',x,y,1,1);
+    R('#5a1a20',26,Y+3,110,15);R(GOLD,28,Y+5,106,11);R('#7a2228',29,Y+6,104,9);
+    for(let x=32;x<130;x+=8){R('#1f3a5a',x,Y+8,4,5);R(GOLD,x+1,Y+10,2,1)}R('#c9a14a',26,Y+18,110,1);
+    for(let x=26;x<136;x+=2)R('#e8dcc0',x,Y+18,1,1);return}
+  if(style==='walnut'){ // dark polished walnut boards, catching the firelight
+    for(let r=0;r<5;r++){const y=Y+r*4;R(['#3e2618','#4a2e1e','#3a2416','#46291a','#3c2517'][r],0,y,192,4);R('#26160e',0,y+3,192,1);
+      for(let x=(r*37)%56;x<192;x+=56)R('#26160e',x,y,1,3)}
+    for(let x=0;x<80;x++){const a=.18*(1-x/80);R(`rgba(255,150,70,${a})`,x,Y+1,1,H-1)}R('#5a3a26',0,Y,192,1);return}
+  R('#2a1d1c',0,Y,192,H);R('#3d2a26',0,Y,192,1);for(let i=0;i<192;i+=24)R('#21171a',i+(i/24%2?12:0),90,1,18);
+}
 function draw(t){
   const h=hourNow();
   let k=0;while(SKY[k+1][0]<=h&&k<SKY.length-2)k++;
@@ -333,8 +479,8 @@ function draw(t){
   const glow=h>=5&&h<8?1-Math.abs(h-6.5)/1.5:h>=17.5&&h<20.5?1-Math.abs(h-19)/1.5:0; // golden hour tint
   // wall + floor
   R(mix('#3c3358','#1c1a36',nf),0,0,192,88);for(let i=6;i<192;i+=12)R('rgba(0,0,0,.08)',i,0,1,88);
-  R('#2a1d1c',0,88,192,20);R('#3d2a26',0,88,192,1);for(let i=0;i<192;i+=24)R('#21171a',i+(i/24%2?12:0),90,1,18);
-  R('#6e1f24',34,95,84,10);R(GOLD,36,97,80,1);R(GOLD,36,102,80,1);for(let x=40;x<114;x+=6)R('#a33a3a',x,99,3,2);
+  drawFloor(window.SEMP_FLOOR||FLOOR);
+  if((window.SEMP_FLOOR||FLOOR)!=='carpet')drawRug(window.SEMP_RUG||RUG);
   // big window onto the estate: sky follows the real time of day
   R('#4a3a2e',WX-2,WY-2,WW+4,WH+4);
   g.save();g.beginPath();g.rect(WX,WY,WW,WH);g.clip();
@@ -369,8 +515,8 @@ function draw(t){
     R('#e0401c',x,top,1,81-top);R('#ff8a2a',x,Math.max(64,81-Math.round(fh*.7)),1,Math.round(fh*.7));R('#ffe066',x,Math.max(64,81-Math.round(fh*.35)),1,Math.round(fh*.35));
   }
   if(!reduce)for(let s=0;s<3;s++){const p=(t*1.5+s*7)%18;R('#ffb347',18+((s*7+Math.floor(t/3))%14),79-p,1,1)}
-  // mantel: candle, frame, crystal decanter of port
-  R('#efe6d0',5,40,2,6);R(t%3?'#ffd166':'#ffb347',5,38,2,2);R(GOLD,9,40,7,6);R('#2f4a6a',10,41,5,4);
+  // mantel: silver statue, crystal decanter of port
+  drawStatue(window.SEMP_STATUE||STATUE);
   R(GL,37,33,3,2);R(GL,38,35,1,3);R(GL,35,38,5,1);R(GL,34,39,7,7);R('#7a1a14',35,41,5,4);R('#a83a2a',35,41,1,1);R('#fff',39,40,1,2);
   // antique clock over the mantel, showing the real time
   const CX=24,CY=13;
@@ -382,10 +528,7 @@ function draw(t){
   line('#1a1010',CX,CY,Math.round(CX+Math.sin(ha)*3.4),Math.round(CY-Math.cos(ha)*3.4));
   line('#1a1010',CX,CY,Math.round(CX+Math.sin(ma)*5.4),Math.round(CY-Math.cos(ma)*5.4));R('#8a1020',CX,CY,1,1);
   // vintage longboard on the wall
-  const SB='#efe2c0',SBD='#c8b48a';
-  R(MAHD,132,18,2,3);R(MAHD,168,18,2,3);
-  R(SB,121,11,60,6);R(SB,119,12,64,4);R(SB,183,13,3,2);R(SBD,119,15,64,1);R(SBD,121,16,60,1);R('#fff7e0',121,11,60,1);
-  R('#8a5a2b',119,13,67,1);R('#c0392b',140,11,2,6);R('#2a8a8a',143,11,1,6);R('#c0392b',158,11,2,6);R('#a0522d',122,17,4,2);
+  drawBoard(window.SEMP_BOARD||BOARD);
   // mahogany desk
   R(MAH,118,64,72,4);R(MAHL,118,64,72,1);R(MAHD,118,68,72,1);
   R('#5e2216',120,69,68,5);R(GOLD,142,71,4,1);R(GOLD,166,71,4,1);
@@ -400,30 +543,49 @@ function draw(t){
   const C=90,ph=t%C,sip=!reduce&&ph>=8&&ph<30,which=Math.floor(t/C)%2?'wine':'tea';
   if(!(sip&&which==='wine')){R(GL,138,52,1,6);R(GL,143,52,1,6);R(GL,139,57,4,1);R('#8b1028',139,54,4,3);R('#c0304a',139,54,1,1);R(GL,140,58,2,1);R(GL,141,59,1,4);R(GL,139,63,5,1)}
   R('#e8e4da',145,63,9,1);
-  if(!(sip&&which==='tea')){R('#f4f1ea',146,58,6,5);R('#8a5a2b',147,58,4,1);R('#6c8cff',146,60,6,1);R('#f4f1ea',152,59,2,1);R('#f4f1ea',153,60,1,2);
+  if(!(sip&&which==='tea')){R('#3f9a52',146,58,6,5);R('#f4f1ea',146,58,6,1);R('#8a5a2b',147,58,4,1);R('#f4f1ea',146,60,6,1);R('#2f7a40',146,62,6,1);R('#3f9a52',152,59,2,1);R('#3f9a52',153,60,1,2);
     if(!reduce)for(let q=0;q<3;q++){const s=(t+q*2)%6;R('rgba(235,235,250,'+(0.55-s*.09)+')',148+(q%2)+((s>>1)%2),56-s,1,1)}}
+  // sprocker spaniel by the fire
+  {const DW='#f2ece2',DS='#d8cfc2',DL='#7a3e22',DD='#5a2a16',br=reduce?0:(Math.sin(t*.12)>.5?1:0),wag=reduce?0:(t%60<14?(t%4<2?-1:1):0);
+   R(DS,52,88,22,1);                                                          // shadow on the floor
+   R(DW,55,83-br,16,5+br);R(DS,55,87,16,1);R(DW,57,82-br,12,1);               // body, breathing
+   R(DL,57,82-br,7,3);R(DL,65,83-br,6,4);R(DD,59,82-br,3,1);R(DL,70,85,2,2);  // liver patches
+   R(DW,66,87,7,2);R(DL,69,87,3,1);                                           // back leg tucked
+   R(DW,43,87,13,2);R(DS,43,88,13,1);R(DL,46,87,1,1);R(DL,50,87,1,1);R(DW,42,87,2,1);  // front legs stretched to the fire
+   R(DW,71,82+wag,4,2);R(DW,74,81+wag,2,2);R(DL,75,80+wag,2,2);               // feathered tail
+   R(DW,50,81,7,5);                                                           // white chest and neck
+   R(DL,47,75,8,6);R(DD,47,75,8,1);R(DW,50,75,2,4);                           // head with white blaze
+   R(DW,43,79,6,3);R(DS,43,81,6,1);R('#2a1410',42,79,2,2);R('#1a1010',48,77,1,1);  // muzzle, nose, eye
+   R(DL,53,77,4,9);R(DD,54,79,2,7);R(DL,52,85,5,1);                           // long floppy ear
+  }
   // wingback armchair (back + seat)
   const V='#2f5d4a',VD='#21443a',VL='#4a8068';
   R(VD,76,36,16,50);R(V,78,34,12,44);R(VL,79,34,10,1);R(VD,80,38,1,36);
   R(V,80,68,34,6);R(VL,80,68,34,1);R(VD,76,74,40,10);R('#1a3a2e',76,83,40,1);
   R(MAHD,78,84,3,4);R(MAHD,111,84,3,4);
   // person
-  const SK='#e0a77a',SKD='#c98a5f',HO='#d9573b',HOD='#b8442c',HOL='#f07a5a';
-  R('#2e3a5c',100,64,18,5);R('#2e3a5c',114,68,4,18);R('#1a1020',113,86,8,2);            // legs, shoe
-  R(HO,90,46,15,24);R(HOD,90,46,2,24);                                                  // jumper
+  const SK='#e0a77a',SKD='#c98a5f',HO='#4e9a3a',HOD='#3a7a2a',HOL='#6cb84f';
+  R('#2e3a5c',100,64,18,5);R('#2e3a5c',114,68,4,16);R('#232c48',114,68,1,16);          // legs
+  R('#5a3a24',113,83,7,4);R('#7a5234',114,83,4,1);R('#5a3a24',120,84,2,3);R('#3a2414',113,83,1,4);R('#e8e4da',112,87,11,1);R('#c9c2ad',112,87,1,1);  // shoe: leather upper, toe, white sole
+  R(HO,90,46,15,24);R(HOD,90,46,2,24);                                                  // quarter-zip
+  R(HOD,95,45,10,2);R(HO,96,44,8,1);R('#d8dde0',103,46,1,6);R('#eef0f2',103,51,2,1);  // raised collar, zip and pull
   R(SK,95,38,9,9);R(SKD,95,45,9,2);R(SK,104,41,1,3);R('#b8705a',103,45,1,1);            // head, nose, mouth
-  const HC='#3a2418',HLc='#6a4430';
-  for(const [x,y] of [[94,34],[97,33],[100,33],[103,34],[93,37],[105,36],[92,40],[93,43],[92,46],[96,36],[99,35],[102,36]])R(HC,x,y,3,3);
-  for(const [x,y] of [[95,34],[98,33],[101,34],[104,35],[93,38],[93,44],[97,36],[100,36]])R(HLc,x,y,1,1);
-  R(HC,95,38,3,6);R('#1a1020',102,40,1,1);                                              // eye
+  const HC='#6a4424',HLc='#b5884f';                                                    // short curls, brown with light-brown highlights
+  for(const [x,y] of [[94,35],[97,34],[100,34],[103,35],[93,38],[95,37],[98,36],[101,36]])R(HC,x,y,3,3);
+  for(const [x,y] of [[95,35],[98,34],[101,35],[104,36],[94,39],[97,37],[100,37],[96,35],[102,36]])R(HLc,x,y,1,1);
+  R(HC,95,39,2,4);R(HLc,95,40,1,1);R('#1a1020',102,40,1,1);                                              // eye
   // front armrest
   R(V,84,60,30,8);R(VL,84,60,30,1);R(VD,84,67,30,1);R(V,111,59,5,14);R(VL,112,60,3,3);R(VD,113,61,1,1);
   // arm: typing, or lifting a drink to sip
   R(HO,99,48,6,9);R(HOD,98,48,1,9);R(HOD,99,56,6,1);                                                     // upper arm, shoulder to elbow
   if(sip){
-    R(HO,103,47,4,9);R(HOL,106,48,1,7);R(SK,104,44,4,3);                                // forearm raised, hand
-    if(which==='tea'){R('#f4f1ea',104,40,5,4);R('#6c8cff',104,42,5,1);R('#f4f1ea',109,41,1,2)}
-    else{R(GL,104,37,1,5);R(GL,109,37,1,5);R(GL,105,41,4,1);R('#8b1028',105,39,4,2);R(GL,107,42,1,2)}
+    if(which==='wine'){R(HO,103,48,4,8);R(HO,106,46,3,4);R(HOL,106,47,1,6)}else{R(HO,103,47,4,9);R(HOL,106,48,1,7);R(SK,104,44,4,3)}  // forearm raised, hand
+    if(which==='tea'){R('#3f9a52',104,40,5,4);R('#f4f1ea',104,40,5,1);R('#f4f1ea',104,42,5,1);R('#3f9a52',109,41,1,2)}
+    else{ // glass tipped about 45 degrees, rim at the lips, stem down towards the hand
+      const ux=-.72,uy=-.69,vx=.69,vy=-.72,cx=106.5,cy=41.5,pt=(c,a,b)=>R(c,Math.round(cx+ux*a+vx*b),Math.round(cy+uy*a+vy*b),1,1);
+      for(let a=-2.5;a<=2.6;a+=.5)for(let b=-2;b<=2;b+=.5){const edge=Math.abs(b)>1.6||a<-2.2;if(edge)pt(GL,a,b);else if(a>.3)pt('#8b1028',a,b)}
+      for(let a=-2.5;a>=-6;a-=.5)pt(GL,a,0);for(let b=-1.5;b<=1.5;b+=.5)pt(GL,-6,b);
+      R(SK,108,45,3,3);}
   }else{
     const bob=reduce?0:(t%4<2?0:1);
     R(HO,103,55,8,4);R(HO,110,56,8,4);R(HOL,103,55,8,1);R(HOL,110,56,8,1);R(HOD,103,58,7,1);R(HOD,110,59,8,1);R(SK,118,58+bob,3,3);       // forearm to keyboard, hand
@@ -714,7 +876,7 @@ function dive(p,onMath,onDone){
 $('skip').onclick=()=>skipFn&&skipFn();
 
 function run(p,{animate=true,quiet=false}={}){
-  if(diving)return;if(animate&&view!=='home')go('home');
+  if(diving)return;if(typeof hideTip==='function')hideTip();if(!quiet)frPos=null;if(animate&&view!=='home')go('home');
   p.holdings.sort((a,b)=>b.value-a.value);
   let a;const math=()=>{p.holdings.sort((x,y)=>y.value-x.value);a=analyse(p);portfolio=p;try{localStorage.setItem('semp-portfolio',JSON.stringify(p))}catch{};render(p,a);renderAdv(p);tick=0;draw(0)};
   const reveal=()=>{$('resume').hidden=false;if(quiet)return;setStatus('Loaded '+p.holdings.length+' holdings.','ok');go('street')};
@@ -765,6 +927,7 @@ $('resetBtn').onclick=()=>{portfolio=null;try{localStorage.removeItem('semp-port
 /* ---------- pages: #home, #street, #breakdown ---------- */
 let view='home';
 function show(v){
+  if(typeof hideTip==='function')hideTip();
   if(v!=='home'&&!portfolio)v='home';
   view=v;const home=v==='home';
   $('viewHome').hidden=!home;$('results').classList.toggle('on',!home);
@@ -797,6 +960,7 @@ let A=null,simModel='normal',simYears=10;
 const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
 const showTip=(html,x,y)=>{tip.innerHTML=html;tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.min(innerWidth-r.width-8,x+14)+'px';tip.style.top=Math.max(8,y-r.height-10)+'px'};
 const hideTip=()=>tip.style.display='none';
+addEventListener('scroll',hideTip,{passive:true});addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')hideTip()});addEventListener('blur',hideTip);
 const kfmt=v=>{const a=Math.abs(v);return (a>=1e6?(v/1e6).toFixed(1)+'m':a>=1e4?Math.round(v/1e3)+'k':a>=1e3?(v/1e3).toFixed(1)+'k':Math.round(v)+'')};
 const cur=v=>money(v,0);
 
@@ -810,17 +974,18 @@ function analyseAdv(p){
   // measured: holdings with price history use their own volatility, correlations and beta; the rest use the model
   const hs=p.holdings,w=hs.map(h=>h.value/tot);let live=null,sigma=st.sigma,beta=x.reduce((a,v,i)=>a+v*Sm[i],0)/mVar;
   const C=window.SEMP_LIVE&&SEMP_LIVE.holdingCov(hs);
-  if(C){const pos=new Map(C.idx.map((k,i)=>[k,i]));
-    const mc=(i,j)=>{let v=0;for(let a=0;a<M.N;a++)if(hs[i].map[a])for(let b=0;b<M.N;b++)v+=hs[i].map[a]*M.S[a][b]*hs[j].map[b];if(i===j&&hs[i].clsNow.startsWith('stk:'))v+=M.IDIO*M.IDIO;return v};
-    let v=0;for(let i=0;i<hs.length;i++)for(let j=0;j<hs.length;j++){const a=pos.get(i),b=pos.get(j);v+=w[i]*w[j]*(a!==undefined&&b!==undefined?C.S[a][b]:mc(i,j))}
+  const mc=(i,j)=>{let v=0;for(let a=0;a<M.N;a++)if(hs[i].map[a])for(let b=0;b<M.N;b++)v+=hs[i].map[a]*M.S[a][b]*hs[j].map[b];if(i===j&&(hs[i].clsNow.startsWith('stk:')||!hs[i].isFund))v+=M.IDIO*M.IDIO;return v};
+  const pos=new Map(C?C.idx.map((k,i)=>[k,i]):[]);
+  const H=hs.map((_,i)=>hs.map((_,j)=>{const a=pos.get(i),b=pos.get(j);return a!==undefined&&b!==undefined?C.S[a][b]:mc(i,j)}));
+  if(C){let v=0;for(let i=0;i<hs.length;i++)for(let j=0;j<hs.length;j++)v+=w[i]*w[j]*H[i][j];
     sigma=Math.sqrt(Math.max(v,0));beta=hs.reduce((s,h,i)=>s+w[i]*(h.mbeta!=null?h.mbeta:hBeta(h)),0);
     live={weeks:C.weeks,cover:C.idx.reduce((s,i)=>s+w[i],0),n:C.idx.length}}
-  return {ex,x,tot,beta,mu:st.mu,sigma,modelSigma:st.sigma,live,idioShare:ex.idioVar/eqVar,score:M.srri(sigma)};
+  return {ex,x,tot,beta,mu:st.mu,sigma,modelSigma:st.sigma,live,H,w,idioShare:ex.idioVar/eqVar,score:M.srri(sigma)};
 }
 
 function renderAdv(p){
   A=analyseAdv(p);
-  renderSectors(p);renderRisk();renderFrontier();renderSim();buildStreet(p);
+  renderSectors(p);renderDiversify(p);renderRisk();renderFrontier();renderSim();buildStreet(p);
   const L=p.live;$('dataLine').textContent=L&&L.measured?`Risk measured from price history for ${L.measured} of ${L.n} holdings (data: ${L.provider||'Yahoo Finance'}${L.sectors?'; sector figures measured too':''}).`:window.SEMP_LIVE&&SEMP_LIVE.available===false?'Price data is off here, so risk uses built-in sector assumptions.':'';
   const top=M.K.map((k,i)=>[k,A.ex.shown[i]]).filter(([k])=>!['bond','gold','cash'].includes(k)).sort((a,b)=>b[1]-a[1])[0];
   const li=document.createElement('li');
@@ -847,6 +1012,32 @@ function renderSectors(p){
     <div class="cls">${p.holdings.map((h,i)=>`<div class="crow${h.clsNow==='unk'?' unk':''}"><span class="t">${esc(h.ticker)}<small>${esc(h.name||'')}</small></span><select data-i="${i}" aria-label="Classification for ${esc(h.ticker)}">${opts(h.clsNow)}</select><small class="src">${esc(src(h.clsNow))}</small>${liveOn?`<label class="symrow"><span>Yahoo symbol</span><input class="sym" data-i="${i}" value="${esc(h.symbol||h.liveSymbol||'')}" placeholder="e.g. ${esc(h.ticker)}.L" aria-label="Yahoo symbol for ${esc(h.ticker)}"><small class="${h.mvol?'up':'down'}">${h.mvol?'measured \u00b1'+(h.mvol*100).toFixed(0)+'% a year':'no price history, using sector estimate'}</small></label>`:''}</div>`).join('')}</div></details>`;
   $('classify').querySelectorAll('select').forEach(s=>s.onchange=()=>{p.holdings[+s.dataset.i].cls=s.value;save(p);refresh(p)});
   $('classify').querySelectorAll('input.sym').forEach(el=>el.onchange=async()=>{const h=p.holdings[+el.dataset.i],v=el.value.trim().toUpperCase();if(v&&!/^[A-Z0-9.\-^=]{1,20}$/.test(v))return;h.symbol=v||undefined;setStatus('Fetching '+(v||h.ticker)+'\u2026');await SEMP_LIVE.enrich(p);save(p);refresh(p);setStatus('')});
+}
+/* ---- risk contribution and hidden overlap ---- */
+const normT=t=>{let k=String(t||'').toUpperCase().replace(/_[A-Z]{2}_EQ$/,'').replace(/\.[A-Z]{1,2}$/,'').trim();return DATA.ALIAS[k]||k};
+function overlapOf(p){
+  const out={};const add=(k,f,d,via)=>{const o=out[k]=out[k]||{direct:0,fund:0,via:new Set()};o[f]+=d;if(via)o.via.add(via)};
+  for(const h of p.holdings){const w=h.value/A.tot,c=h.clsNow||'';
+    if(c.startsWith('idx:')){let ix=c.slice(4),eq=1;
+      if(/^ls\d/.test(ix)){eq=1-((h.map[M.idx.bond]||0)+(h.map[M.idx.cash]||0)+(h.map[M.idx.gold]||0));ix='acwi'}
+      const T=DATA.TOP[ix];if(T)for(const [k,v] of Object.entries(T))add(k,'fund',w*eq*v/100,h.ticker)}
+    else if(!h.isFund){const k=normT(h.ticker);if(DATA.NAMES[k]||Object.values(DATA.TOP).some(T=>T[k]))add(k,'direct',w)}}
+  return Object.entries(out).map(([k,o])=>({k,name:DATA.NAMES[k]||k,...o,total:o.direct+o.fund})).filter(r=>r.total>=.005).sort((a,b)=>b.total-a.total);
+}
+function renderDiversify(p){
+  const hs=p.holdings,n=hs.length,{H,w}=A,Hw=H.map(r=>r.reduce((s,v,j)=>s+v*w[j],0)),pv=Math.max(w.reduce((s,v,i)=>s+v*Hw[i],0),1e-12);
+  const rc=hs.map((h,i)=>({h,w:w[i],r:w[i]*Hw[i]/pv,vol:Math.sqrt(H[i][i])})).sort((a,b)=>b.r-a.r);
+  // risk contribution rows: the biggest 10, the rest grouped
+  let rows=rc.slice(0,10);if(rc.length>10){const r=rc.slice(10);rows.push({h:{ticker:`${r.length} others`},w:r.reduce((s,x)=>s+x.w,0),r:r.reduce((s,x)=>s+x.r,0),other:1})}
+  const mx=Math.max(...rows.map(x=>Math.max(x.r,x.w)),.01);
+  $('rc').innerHTML=rows.map(x=>`<div class="rcrow"><span class="t" title="${esc(x.h.name||'')}">${esc(x.h.ticker)}</span><div class="rcbars"><div class="bar"><i style="width:${(Math.max(0,x.r)/mx*100).toFixed(1)}%;background:#e76624"></i></div><div class="bar"><i style="width:${(x.w/mx*100).toFixed(1)}%;background:#9cd8ff"></i></div></div><span class="n"><b>${x.r<0?'lowers risk':PCT(x.r,0)+' of risk'}</b><br>${PCT(x.w,0)} of money</span></div>`).join('');
+  const lop=rc.filter(x=>x.r>.12&&x.r>1.5*x.w)[0];
+  // overlap
+  const ov=overlapOf(p),both=ov.filter(r=>r.fund>0&&(r.direct>0||r.via.size>1)),show=(both.length?both:ov).slice(0,8);
+  $('overlap').innerHTML=show.length?`<table class="ovl"><thead><tr><th>Company</th><th>Direct</th><th>Through funds</th><th>Total</th></tr></thead><tbody>${show.map(r=>`<tr><td title="${esc([...r.via].join(', '))}">${esc(r.name)}</td><td>${r.direct?PCT(r.direct):'–'}</td><td>${r.fund?PCT(r.fund):'–'}</td><td><b>${PCT(r.total)}</b></td></tr>`).join('')}</tbody></table>
+    <p class="fine" style="margin:10px 0 0">${both.length?`You own ${esc(both[0].name)} ${both[0].direct?'directly and through funds':'through '+both[0].via.size+' different funds'}, ${PCT(both[0].total)} of your money in total.`:'No company turns up both directly and inside your funds.'} Funds use each index’s largest holdings (approximate, late 2026), so the real figures are a little higher.</p>`
+    :`<p class="fine">No overlap found. Your funds and shares don’t share any of the big index companies Semp knows about.</p>`;
+  if(lop){const li=document.createElement('li');li.className='warn';li.textContent=`${lop.h.ticker} is ${PCT(lop.w,0)} of your money but ${PCT(lop.r,0)} of your risk.`;$('notes').appendChild(li)}
 }
 /* ---- risk ---- */
 function renderRisk(){
@@ -1090,12 +1281,12 @@ function building(b,x,nf,t){
   sign(`${SHORT[k]} ${PCT(b.w,0)}`,x+w/2,top-(k==='tech'||k==='comm'||k==='bond'?30:k==='indu'?34:k==='hlth'?24:14));
 }
 function walker(x,t,moving,dir){
-  const B=ST.G+6,f=moving?Math.floor(t/3)%4:0,lg=[0,2,0,-2][f],SK='#e0a77a',HO='#d9573b',HC='#3a2418',m=v=>x+v*dir;
+  const B=ST.G+6,f=moving?Math.floor(t/3)%4:0,lg=[0,2,0,-2][f],SK='#e0a77a',HO='#4e9a3a',HC='#6a4424',m=v=>x+v*dir;
   const R1=(c,dx,y,w,h)=>P(c,dir>0?x+dx:x-dx-w,y,w,h);
-  R1('#2e3a5c',-3+lg,B-9,3,9);R1('#232c48',1-lg,B-9,3,9);R1('#1a1020',-4+lg,B-1,5,2);R1('#1a1020',0-lg,B-1,5,2);
-  R1(HO,-4,B-19,9,11);R1('#b8442c',-4,B-19,2,11);R1(HO,1+lg/2,B-17,3,7);R1(SK,1+lg/2,B-10,3,2);
+  R1('#2e3a5c',-3+lg,B-9,3,8);R1('#232c48',1-lg,B-9,3,8);R1('#5a3a24',-4+lg,B-2,5,2);R1('#e8e4da',-4+lg,B,6,1);R1('#5a3a24',0-lg,B-2,5,2);R1('#e8e4da',0-lg,B,6,1);
+  R1(HO,-4,B-19,9,11);R1('#3a7a2a',-4,B-19,2,11);R1('#3a7a2a',-2,B-20,6,1);R1('#d8dde0',3,B-19,1,4);R1(HO,1+lg/2,B-17,3,7);R1(SK,1+lg/2,B-10,3,2);
   R1(SK,-3,B-26,7,7);R1(SK,4,B-23,1,2);R1('#1a1020',2,B-24,1,1);
-  for(const [dx,dy] of [[-4,-29],[-1,-30],[2,-29],[-5,-26],[-5,-23],[0,-28]])R1(HC,dx,B+dy,3,3);
+  for(const [dx,dy] of [[-4,-29],[-1,-30],[2,-29],[-5,-26],[0,-28]])R1(HC,dx,B+dy,3,3);for(const [dx,dy] of [[-3,-29],[0,-30],[3,-28],[-4,-26]])R1('#b5884f',dx,B+dy,1,1);
 }
 function drawStreet(){
   if(!street.b.length)return;const t=street.t,nf=sky();
