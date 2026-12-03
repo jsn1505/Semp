@@ -313,9 +313,9 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
 <div class="drop">Drop your file to load it</div>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="semp-data.js?v=20261203b"></script>
-<script src="semp-model.js?v=20261203b"></script>
-<script src="semp-live.js?v=20261203b"></script>
+<script src="semp-data.js?v=20261203c"></script>
+<script src="semp-model.js?v=20261203c"></script>
+<script src="semp-live.js?v=20261203c"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -804,10 +804,6 @@ function render(p,a){
   if(a.ccys.length)mix+=`<p class="fine" style="margin:16px 0 8px">Trading currency</p>`+brows(a.ccys.slice(0,4));
   $('mix').innerHTML=mix;
   let r3='';
-  if(a.best.length){
-    const li=h=>`<div class="brow"><span class="t">${esc(h.ticker)}</span><span class="${cls(h.pct)}">${esc(signed(h.pl))}</span><span class="n ${cls(h.pct)}">${esc(spct(h.pct))}</span></div>`;
-    r3+=`<div class="panel"><h3>Winners and losers</h3><p class="fine" style="margin:0 0 8px">Best on what you paid</p>${a.best.map(li).join('')}${a.worst.length?`<p class="fine" style="margin:14px 0 8px">Worst</p>${a.worst.map(li).join('')}`:''}</div>`;
-  }
   const H=p.history;
   if(H){const net=H.deposits-H.withdrawals;
     r3+=`<div class="panel"><h3>Account history</h3>`+kv([['Period',(H.first||'?')+' to '+(H.last||'?')],['Deposited',money(H.deposits)],['Withdrawn',money(H.withdrawals)],['Net put in',money(net)],['Dividends received',money(H.dividends),'up'],['Interest on cash',money(H.interest),'up'],['Realised profit/loss from sales',signed(H.realised),cls(H.realised)],['Fees and stamp duty',money(H.fees)],['Tax withheld on dividends',money(H.wht)],['Trades',H.buys+(H.buys===1?' buy':' buys')+' · '+H.sells+(H.sells===1?' sell':' sells')]])+
