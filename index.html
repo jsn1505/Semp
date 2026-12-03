@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Semp — your portfolio, in pixels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=UnifrakturMaguntia&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Jersey+15&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cosy country-study investor; warm, playful, plain-spoken about numbers
    IDEA: a 16-bit game where loading your save file flies you into the computer
    PICTURE: pixel study by the fire; the camera dives into the CRT, hyperdrive, then the stats screen
-   COLOUR and TYPE: indigo night ground, CRT green support, ember orange accent; Pixelify Sans + Work Sans
+   COLOUR and TYPE: indigo night ground, CRT green support, ember orange accent; Jersey 15 + Work Sans; Grenze Gotisch title
    LAYOUT: title, full-width scene, two chunky buttons; breakdown panels appear beneath */
-:root{color-scheme:dark;--bg:#12142b;--panel:#1b1e3d;--line:#2d3163;--ink:#eef0ff;--dim:#a9aed6;--crt:#5cf08a;--acc:#ff7a45;--bad:#ff6b7a;--warn:#ffd166}
+:root{--ui:"Jersey 15","Work Sans",system-ui,sans-serif;color-scheme:dark;--bg:#12142b;--panel:#1b1e3d;--line:#2d3163;--ink:#eef0ff;--dim:#a9aed6;--crt:#5cf08a;--acc:#ff7a45;--bad:#ff6b7a;--warn:#ffd166}
 *{box-sizing:border-box;min-width:0}
+html{font-synthesis-weight:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.btn,.big{font-family:"Pixelify Sans","Work Sans",system-ui,sans-serif}
+h1,h2,h3,.btn,.big{font-family:var(--ui)}
 .wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
 header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-h1{font:400 clamp(56px,9vw,88px)/1 "UnifrakturMaguntia","Old English Text MT",serif;margin:0;letter-spacing:.01em;color:#f1dca0;text-shadow:3px 3px 0 #000,0 0 18px #d4a84a55}
+h1{font:700 clamp(56px,9vw,88px)/1 "Grenze Gotisch","Old English Text MT",serif;margin:0;letter-spacing:.01em;color:#f1dca0;text-shadow:3px 3px 0 #000,0 0 18px #d4a84a55}
 h1::first-letter{color:#e8b33c;font-size:1.22em}
 .stage{position:relative;border:4px solid #000;box-shadow:0 0 0 4px var(--line),0 18px 0 -2px #0a0b1c;background:#000;overflow:hidden}
 canvas{display:block;width:100%;height:auto;aspect-ratio:192/108;image-rendering:pixelated;image-rendering:crisp-edges}
@@ -26,10 +27,10 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:192/108;image-rendering
 .stage.zoom #scene{transform:translate(-40.1%,6%) scale(7.4)}
 #hyper{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;pointer-events:none}
 .stage.warp #hyper{opacity:1}
-.hud{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;display:none;align-items:end;justify-content:space-between;gap:12px;font:600 clamp(13px,1.8vw,18px) "Pixelify Sans";color:var(--crt);text-shadow:0 0 8px #5cf08a88}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;display:none;align-items:end;justify-content:space-between;gap:12px;font:600 clamp(13px,1.8vw,18px) var(--ui);color:var(--crt);text-shadow:0 0 8px #5cf08a88}
 .stage.warp .hud{display:flex}
 .pbar{display:flex;gap:3px}.pbar i{width:10px;height:12px;background:#0e3a22}.pbar i.on{background:var(--crt)}
-.skip{appearance:none;background:#000a;border:2px solid var(--crt);color:var(--crt);font:600 14px "Pixelify Sans";padding:8px 12px;min-height:40px;cursor:pointer;pointer-events:auto}
+.skip{appearance:none;background:#000a;border:2px solid var(--crt);color:var(--crt);font:400 17px var(--ui);padding:8px 12px;min-height:40px;cursor:pointer;pointer-events:auto}
 .flash{position:absolute;inset:0;background:#e9fff0;opacity:0;pointer-events:none;transition:opacity .25s}
 .stage.flashing .flash{opacity:1}
 .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:34px auto 10px;max-width:720px}
@@ -43,15 +44,15 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:192/108;image-rendering
 .hint{text-align:center;color:var(--dim);font-size:14px;margin:18px auto 0;max-width:62ch}
 .status{min-height:24px;text-align:center;margin-top:12px;font-size:15px}
 .status.err{color:var(--bad)}.status.ok{color:var(--crt)}
-.drop{position:fixed;inset:0;display:none;place-items:center;background:#12142bdd;z-index:30;font:600 28px "Pixelify Sans";color:var(--crt);border:6px dashed var(--crt)}
+.drop{position:fixed;inset:0;display:none;place-items:center;background:#12142bdd;z-index:30;font:600 28px var(--ui);color:var(--crt);border:6px dashed var(--crt)}
 body.dragging .drop{display:grid}
 /* breakdown */
 #results{display:none}
 #viewHome[hidden],#viewStreet[hidden],#viewBreak[hidden]{display:none}
 .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 0;margin-bottom:14px;background:var(--bg);border-bottom:3px solid var(--line)}
-.topbar .brand{font:400 34px/1 "UnifrakturMaguntia",serif;color:#f1dca0;text-decoration:none;text-shadow:2px 2px 0 #000}
+.topbar .brand{font:700 34px/1 "Grenze Gotisch",serif;color:#f1dca0;text-decoration:none;text-shadow:2px 2px 0 #000}
 .topbar .tabs{display:flex;gap:6px;flex:1;min-width:0}
-.topbar .tabs a,.topbar .home{font:600 16px "Pixelify Sans",sans-serif;color:var(--ink);text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border:2px solid var(--line);background:#0c0e22}
+.topbar .tabs a,.topbar .home{font:400 19px var(--ui);color:var(--ink);text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border:2px solid var(--line);background:#0c0e22}
 .topbar .tabs a[aria-current=page]{background:var(--crt);color:#10241a;border-color:#000}
 .topbar a:focus-visible{outline:2px dashed var(--crt);outline-offset:3px}
 .topbar .home{border-style:dashed}
@@ -60,6 +61,9 @@ body.dragging .drop{display:grid}
 #viewBreak>h2{margin:0 0 18px;font-size:clamp(30px,5vw,42px);line-height:1.05}
 .lead{font-size:17px;margin:0 0 14px;max-width:72ch}
 .dataline{margin-top:-14px;font-size:14px}
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 16px}.outcomes .tile span:first-child{margin:0 0 4px;color:var(--ink);font-weight:600}
+.simyrs input{width:min(320px,60vw)}.simmore{margin:12px 0 4px}
+@media(max-width:600px){.outcomes{grid-template-columns:minmax(0,1fr)}}
 .resume{display:flex;justify-content:center;margin-top:14px}
 @media(max-width:520px){.topbar{gap:8px}.topbar .brand{font-size:28px}.topbar .tabs{order:3;flex-basis:100%}.topbar .tabs a{flex:1;justify-content:center}.topbar .home{margin-left:auto}}
 #results.on{display:block}
@@ -110,7 +114,7 @@ td small{display:block;color:var(--dim);font-size:13px;max-width:24ch;overflow:h
 .mrow.head{font-size:13px;color:var(--dim);margin-bottom:4px;align-items:end}
 input{font:16px "Work Sans";background:#0c0e22;color:var(--ink);border:2px solid var(--line);padding:10px;min-height:44px;width:100%}
 input:focus{outline:none;border-color:var(--crt)}
-.x{appearance:none;background:none;border:2px solid var(--line);color:var(--dim);cursor:pointer;font:600 18px "Pixelify Sans";min-height:44px}
+.x{appearance:none;background:none;border:2px solid var(--line);color:var(--dim);cursor:pointer;font:600 18px var(--ui);min-height:44px}
 .x:hover{color:var(--bad);border-color:var(--bad)}
 .foot{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
 .foot .btn{min-height:52px;padding:12px 20px;font-size:18px}
@@ -129,7 +133,7 @@ svg .start{stroke:#a9aed6;stroke-dasharray:4 4}svg .cross{stroke:#eef0ff;stroke-
 .yrs{display:flex;align-items:center;gap:10px}.yrs input{width:180px;min-height:auto;padding:0;accent-color:var(--crt)}.yrs output{font-weight:600;min-width:5.5em}
 .riskgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
 .score{font-size:64px!important;line-height:1}.score span{font-size:24px;color:var(--dim)}
-.lvl{font:600 20px "Pixelify Sans";margin:4px 0 10px}
+.lvl{font:600 20px var(--ui);margin:4px 0 10px}
 .scale7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.scale7 i{height:18px;background:#0c0e22;border:2px solid #000}.scale7 i.on{background:var(--c)}
 .equiv{font-size:17px;margin:14px 0 0}
 #risk .brow{grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em}@media(max-width:520px){#risk .brow{grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 3.4em}dl.kv{grid-template-columns:minmax(0,1fr) minmax(0,auto)}dl.kv dd{white-space:normal}}
@@ -158,11 +162,15 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
 @media(max-width:520px){.mrow2{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em 4em}}
 .street{padding-bottom:18px}
 .stwrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:stretch}
-.stcanvas{border:4px solid #000;box-shadow:0 0 0 3px var(--line);background:#000;align-self:start}
+.stcanvas{position:relative;border:4px solid #000;box-shadow:0 0 0 3px var(--line);background:#000;align-self:start;container-type:inline-size;overflow:hidden}
+.stlabels{position:absolute;inset:0;pointer-events:none;z-index:1}
+.stlabels span{position:absolute;transform:translateX(-50%);white-space:nowrap;background:#1a1020;border-top:2px solid #d4a84a;color:#f4ecd2;font:600 max(11px,2.7cqw)/1.15 var(--ui);padding:.15em .45em;letter-spacing:.02em}
+.stlabels span.big{font-size:max(12px,3.1cqw);text-align:center;border:2px solid #d4a84a}
+.stlabels span.q{background:none;border:0;color:#ffd166;font-size:max(18px,5cqw)}
 #street{display:block;width:100%;height:auto;aspect-ratio:320/150;image-rendering:pixelated;cursor:pointer}
 #street:focus-visible{outline:3px dashed var(--crt);outline-offset:4px}
 .stcard{background:#0c0e22;border:3px solid #000;box-shadow:0 0 0 2px var(--line);padding:14px 16px;min-height:200px;align-self:start}
-.stcard h4{margin:0;font:600 22px/1.15 "Pixelify Sans",sans-serif}.stcard p{margin:6px 0;font-size:15px}
+.stcard h4{margin:0;font:400 25px/1.15 var(--ui)}.stcard p{margin:6px 0;font-size:15px}
 .sthead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.sthead .big{font-size:30px;font-weight:600;color:#ffd166}
 .stlist{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:6px}
 .stlist li{display:grid;grid-template-columns:minmax(0,1fr) auto 4em;gap:8px;align-items:baseline;font-size:14px}
@@ -218,7 +226,7 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
     <p class="meta dataline" id="dataLine"></p>
     <div id="viewStreet">
     <div class="panel street"><h2 class="sth">Take a walk down your portfolio</h2>
-      <div class="stwrap"><div><div class="stcanvas"><canvas id="street" width="320" height="150" tabindex="0" role="img" aria-label="A pixel street with a building for each part of your portfolio, sized by how much money is in it. Use the left and right arrow keys to walk."></canvas></div>
+      <div class="stwrap"><div><div class="stcanvas"><div class="stlabels" id="stLabels" aria-hidden="true"></div><canvas id="street" width="320" height="150" tabindex="0" role="img" aria-label="A pixel street with a building for each part of your portfolio, sized by how much money is in it. Use the left and right arrow keys to walk."></canvas></div>
           <div class="stctl"><button class="ghost" id="stPrev">← Back</button><button class="ghost" id="stAuto">Pause walk</button><button class="ghost" id="stNext">Next →</button></div>
           <div class="chips" id="stChips"></div></div>
         <div class="stcard" id="streetCard" aria-live="polite"></div></div>
@@ -234,19 +242,22 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
       <div class="fig" style="min-height:380px"><svg id="frSvg" role="img" aria-label="Efficient frontier chart with your portfolio, familiar options and a selectable frontier mix"></svg></div>
       <div class="legend"><span><i style="background:#e76624"></i>Your portfolio</span><span><i style="background:#338ced"></i>Selected frontier mix</span><span><i style="background:#9cd8ff"></i>Efficient frontier</span><span><i style="background:#7c83b8"></i>Familiar options (hover)</span></div>
       <label class="yrs frpos">Hover, tap or drag the chart, or move along the frontier here <input type="range" id="frPos" min="0" max="1000" aria-describedby="frOut"><output id="frOut"></output></label>
-      <h3 style="font-size:18px;margin:18px 0 10px">What the selected frontier mix holds, next to yours</h3>
+      <h3 style="font-size:18px;margin:18px 0 6px">What the selected frontier mix holds, next to yours</h3>
+      <p class="fine" id="frHow" style="margin:0 0 12px"></p>
       <div id="frMix"></div>
       <p class="fine">Expected returns are model equilibrium estimates, not forecasts. The frontier shows how risk and return trade off in this model. It isn't a recommendation to hold any particular mix.</p></div>
     <div class="tiles" id="tiles"></div>
     <div class="panel"><h3>What stands out</h3><ul class="notes" id="notes"></ul></div>
     <div class="panel"><h3>Sector concentration</h3><p class="fine" style="margin:0 0 12px">Funds are looked through to the companies they hold, using published index weights (dates shown below), so an S&amp;P 500 tracker counts mostly as technology.</p><div id="sectors"></div><div id="classify" style="margin-top:14px"></div></div>
     <div class="panel"><h3>Where it could go</h3>
-      <div class="controls"><div class="segs" id="simModels" role="group" aria-label="Model"></div><label class="yrs">Years <input type="range" id="simYears" min="1" max="30" value="10"><output id="simYearsOut"></output></label></div>
-      <p class="fine" id="simNote" style="margin:0 0 8px"></p>
-      <div class="fig"><svg id="fanSvg" role="img" aria-label="Fan chart of simulated portfolio values over time"></svg></div>
-      <div class="legend"><span><i style="background:#eef0ff"></i>Middle path</span><span><i style="background:#338ced;opacity:.7"></i>Half of paths</span><span><i style="background:#338ced;opacity:.35"></i>9 in 10 paths</span><span><i style="background:none;border-style:dashed;border-color:#a9aed6"></i>Today’s value</span></div>
-      <div id="simSum" style="margin-top:16px"></div>
-      <p class="fine">2,000 simulated paths using the model’s expected return and risk for your mix, before fees and inflation. Not a forecast.</p></div>
+      <p class="lead" id="simLead"></p>
+      <label class="yrs simyrs">Look ahead <input type="range" id="simYears" min="1" max="30" value="10" aria-describedby="simYearsOut"><output id="simYearsOut"></output></label>
+      <div class="outcomes" id="simSum"></div>
+      <div class="fig"><svg id="fanSvg" role="img" aria-label="Chart of where the portfolio could be over time"></svg></div>
+      <div class="legend"><span><i style="background:#eef0ff"></i>Most likely path</span><span><i style="background:#338ced;opacity:.7"></i>Likely range</span><span><i style="background:#338ced;opacity:.35"></i>Possible range</span><span><i style="background:none;border-style:dashed;border-color:#a9aed6"></i>Today</span></div>
+      <details class="simmore"><summary>Change how the future is simulated</summary>
+        <div class="segs" id="simModels" role="group" aria-label="Simulation model" style="margin-top:10px"></div><p class="fine" id="simNote"></p></details>
+      <p class="fine">Based on 2,000 simulated futures using your portfolio’s risk and the model’s expected return, before fees and inflation. A guide, not a forecast.</p></div>
     <div class="grid2">
       <div class="panel"><h3>Concentration</h3><div id="conc"></div></div>
       <div class="panel"><h3>Mix</h3><div id="mix"></div></div>
@@ -855,14 +866,16 @@ function renderRisk(){
 const signedK=v=>(v<0?'−':'+')+money(Math.abs(v),0);
 
 /* ---- projection fan chart ---- */
-const MODELS={normal:['Normal (Markowitz)','Returns follow a bell curve with the volatility above. The textbook mean-variance view.'],fat:['Fat tails','Same average and volatility, but extreme months happen more often, as they do in real markets.'],regime:['Calm and crisis','Markets flip between calm spells and crisis spells (about 1 month in 9), when falls cluster together.']};
+const MODELS={normal:['Standard','Returns follow a bell curve with the volatility above. The textbook mean-variance view.'],fat:['Fat tails','Same average and volatility, but extreme months happen more often, as they do in real markets.'],regime:['Calm and crisis','Markets flip between calm spells and crisis spells (about 1 month in 9), when falls cluster together.']};
 function renderSim(){
   $('simModels').innerHTML=Object.entries(MODELS).map(([k,[l]])=>`<button class="seg${k===simModel?' on':''}" data-m="${k}" aria-pressed="${k===simModel}">${esc(l)}</button>`).join('');
   $('simModels').querySelectorAll('button').forEach(b=>b.onclick=()=>{simModel=b.dataset.m;renderSim()});
-  $('simYearsOut').textContent=simYears+(simYears===1?' year':' years');
-  $('simNote').textContent=MODELS[simModel][1];
+  const yrs=simYears+(simYears===1?' year':' years');$('simYearsOut').textContent=yrs;$('simNote').textContent=MODELS[simModel][1];
   const r=M.simulate(simModel,A.tot,A.mu,A.sigma,simYears),e=r.bands[r.months];
-  $('simSum').innerHTML=kv([['Middle outcome after '+simYears+(simYears===1?' year':' years'),cur(e[2])],['Bad case (1 in 20 do worse)',cur(e[0])],['Good case (1 in 20 do better)',cur(e[4])],['Chance of ending below today’s value',PCT(r.below,0)],['Typical worst fall along the way',PCT(r.ddMed,0)],['1 in 10 paths see a fall of at least',PCT(r.dd90,0)]]);
+  $('simLead').textContent=`If you left ${cur(A.tot)} invested for ${yrs}, it would most likely grow to about ${cur(e[2])}. In a bad run it could end near ${cur(e[0])}; in a good run, near ${cur(e[4])}.`;
+  $('simSum').innerHTML=[[cur(e[0]),'Bad case','1 in 20 futures end lower','down'],[cur(e[2]),'Most likely','the middle outcome',''],[cur(e[4]),'Good case','1 in 20 futures end higher','up']]
+    .map(([v,l,s,c])=>`<div class="tile"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><span>${esc(s)}</span></div>`).join('')+
+    `<p class="fine" style="grid-column:1/-1;margin:2px 0 0">Chance of having less than today after ${esc(yrs)}: <b>${PCT(r.below,0)}</b>. Along the way, a typical fall from a high point is about ${PCT(r.ddMed,0)}.</p>`;
   fan.data=r;fan.draw();
 }
 const fan={data:null,draw(){
@@ -883,7 +896,7 @@ const fan={data:null,draw(){
   const hit=$('fanHit');
   hit.onpointermove=e=>{const bx=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-bx.left-L)/(W-L-Rp)*(n-1)))),q=r.bands[i];
     const xl=$('fanX');xl.style.display='';xl.setAttribute('x1',X(i));xl.setAttribute('x2',X(i));
-    showTip(`<b>${(i/12).toFixed(i%12?1:0)} years</b><br>Middle ${cur(q[2])}<br>Half of paths ${cur(q[1])} to ${cur(q[3])}<br>9 in 10 paths ${cur(q[0])} to ${cur(q[4])}`,e.clientX,e.clientY)};
+    showTip(`<b>After ${(i/12).toFixed(i%12?1:0)} years</b><br>Most likely ${cur(q[2])}<br>Likely range ${cur(q[1])} to ${cur(q[3])}<br>Possible range ${cur(q[0])} to ${cur(q[4])}`,e.clientX,e.clientY)};
   hit.onpointerleave=()=>{hideTip();$('fanX').style.display='none'};
 }};
 function niceStep(x){if(!(x>0)||!isFinite(x))return 1;const p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
@@ -906,7 +919,7 @@ function frAtMu(mu){let lo=0,hi=1;if(frPoint(1).mu<mu)return null;for(let k=0;k<
 function renderFrontier(){
   const F=M.frontier(),sharpe=F.reduce((b,f)=>(f.mu-M.RF)/f.sigma>(b.mu-M.RF)/b.sigma?f:b);
   const same=frPoint(frAt(A.sigma)),tMu=frAtMu(A.mu),eq=tMu===null?null:frPoint(tMu);
-  if(frPos===null)frPos=same.t;
+  if(frPos===null)frPos=A.sigma>F[F.length-1].sigma+.002?frAt(sharpe.sigma):same.t;
   const top=F[F.length-1],beyond=A.sigma>top.sigma+.002,gap=same.mu-A.mu,shed=eq?A.sigma-eq.sigma:0;
   $('frSummary').innerHTML=`<div class="tiles">${[
     ['±'+PCT(A.sigma,0)+' · '+PCT(A.mu),'Your risk and model expected return'],
@@ -950,6 +963,7 @@ function frMix(){
   const sel=frPoint(frPos),rows=M.K.map((k,i)=>({k,you:A.x[i],f:sel.w[i]})).filter(r=>r.you>.003||r.f>.003).sort((a,b)=>Math.max(b.you,b.f)-Math.max(a.you,a.f));
   const mx=Math.max(...rows.map(r=>Math.max(r.you,r.f)),.01);
   $('frOut').textContent=`±${PCT(sel.sigma,0)} risk · ${PCT(sel.mu)} return`;
+  $('frHow').textContent=`Blue is the frontier mix at ±${PCT(sel.sigma,0)} risk: the optimiser spreads money across sector funds, bonds, gold and cash to get the highest expected return for that risk, with a limit on each area. Orange is your money split into the same areas, with funds looked through to what they hold.`;
   $('frMix').innerHTML=`<div class="mrow2 head"><span></span><span></span><span class="n">You</span><span class="n">Frontier</span></div>`+rows.map(r=>`<div class="mrow2"><span class="t">${esc(SECL[r.k])}</span><div class="pair"><i style="width:${r.you/mx*100}%;background:${FCOL.you}"></i><i style="width:${r.f/mx*100}%;background:${FCOL.sel}"></i></div><span class="n">${PCT(r.you,0)}</span><span class="n">${PCT(r.f,0)}</span></div>`).join('')+
     (A.ex.single>.005?`<p class="fine">${PCT(A.ex.single,0)} of your money is in single shares. The frontier mixes hold sectors through broad funds, so they carry no company-specific risk.</p>`:'');
 }
@@ -1006,8 +1020,7 @@ function card(i){
   el.innerHTML=`<div class="sthead"><h4>${esc(k==='unk'?'Unclassified':SECL[k])}</h4><div class="big">${PCT(b.w,0)}</div></div>
     <p>${esc(money(b.amt,0))} of your money${b.c.length>1?` from ${b.c.length} holdings`:''}.${theme?' '+esc(theme):''}</p>
     ${k==='unk'?'<p>These holdings aren’t recognised yet. Set what they are under Sector concentration below.</p>':''}
-    <ul class="stlist">${rows}</ul>${more}
-    ${k!=='unk'?`<p class="fine">${M.source==='measured'?'Measured':'Assumed'} yearly swing for this area: ±${PCT(M.VOL[k],0)}.${g!==null?` In a 2008-style crash: ${g>0?'+':''}${g}%.`:''}${r!==null?` In the 2022 rate shock: ${r>0?'+':''}${r}%.`:''}</p>`:''}`;
+    <ul class="stlist">${rows}</ul>${more}`;
 }
 
 /* ---- drawing ---- */
@@ -1018,7 +1031,11 @@ function sky(){
   return nf;
 }
 function lit(nf,x,y){return nf>.3&&((x*7+y*13)%5)<3}
-function sign(txt,cx,y){sg.font='600 8px "Pixelify Sans",monospace';const w=Math.ceil(sg.measureText(txt).width)+6;P('#1a1020',cx-w/2,y,w,11);P('#d4a84a',cx-w/2,y,w,1);sg.fillStyle='#f4ecd2';sg.fillText(txt,Math.round(cx-w/2+3),y+9)}
+function sign(txt,cx,y,cls){street.lab.push([txt,cx,y,cls||''])}
+function syncLabels(){const box=$('stLabels'),L=street.lab;while(box.children.length<L.length)box.appendChild(document.createElement('span'));
+  [...box.children].forEach((el,i)=>{const l=L[i];if(!l){el.style.display='none';return}const sx=l[1]-street.cam;
+    if(sx<-60||sx>ST.W+60){el.style.display='none';return}el.style.display='';if(el.textContent!==l[0])el.textContent=l[0];el.className=l[3];
+    el.style.left=(sx/ST.W*100)+'%';el.style.top=(l[2]/ST.H*100)+'%'})}
 function building(b,x,nf,t){
   const B=ST.G,w=b.bw,h=b.bh,top=B-h,k=b.k,win=(c,on)=>on?'#ffd98a':c;
   const windows=(x0,y0,cols,rows,cw,ch,gx,gy,dark)=>{for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const wx=x0+c*(cw+gx),wy=y0+r*(ch+gy);P(win(dark,lit(nf,wx,wy)),wx,wy,cw,ch)}};
@@ -1068,7 +1085,7 @@ function building(b,x,nf,t){
       for(let i=0;i<3;i++)P(GOLD,x+4+i*7,B-5,6,4);if(!reduce&&t%30<4)P('#fff',x+6+(t%3)*7,B-5,1,1);break}
     case 'cash':{P('#3a6a4a',x,top+6,w,h-6);P('#2a4a34',x+w/2-6,top+12,12,16);P('#9cd8ff',x+w/2-4,top+14,8,5);P('#c9c2ad',x+w/2-4,top+22,8,2);for(let i=0;i<4;i++)sdisc(GOLD,Math.round(x+6+i*5),B-3,2);break}
     default:{for(let y=top;y<B;y+=8)P('#7a7a8a',x,y,w,1);for(let xx=x;xx<x+w;xx+=10)P('#7a7a8a',xx,top,1,h);P('rgba(90,96,145,.5)',x+3,top+4,w-6,h-8);
-      sg.font='700 16px "Pixelify Sans",monospace';sg.fillStyle='#ffd166';sg.fillText('?',x+w/2-4,top+h/2+6)}
+      sign('?',x+w/2,top+h/2-10,'q')}
   }
   sign(`${SHORT[k]} ${PCT(b.w,0)}`,x+w/2,top-(k==='tech'||k==='comm'||k==='bond'?30:k==='indu'?34:k==='hlth'?24:14));
 }
@@ -1086,19 +1103,17 @@ function drawStreet(){
   for(let x=0;x<ST.W;x++){const wx=x+street.cam*.25,y=Math.round(84+8*Math.sin(wx*.02)+4*Math.sin(wx*.055));P(mix('#5f8f6a','#14241e',nf),x,y,1,ST.G-y);const y2=Math.round(98+5*Math.sin(wx*.035+1));P(mix('#4f9a4a','#12261c',nf),x,y2,1,ST.G-y2)}
   sg.save();sg.translate(-Math.round(street.cam),0);
   // welcome sign
-  sg.font='600 8px "Pixelify Sans",monospace';const nm=street.name.slice(0,18),sw=Math.max(40,Math.ceil(sg.measureText(nm).width)+10),sx=Math.max(4,48-sw/2);
-  P('#6e2618',sx+6,ST.G-30,3,30);P('#6e2618',sx+sw-9,ST.G-30,3,30);P('#1a1020',sx,ST.G-48,sw,20);P(GOLD,sx,ST.G-48,sw,1);
-  sg.fillStyle='#f4ecd2';sg.fillText(nm,sx+sw/2-sg.measureText(nm).width/2,ST.G-39);sg.fillText('Street',sx+sw/2-sg.measureText('Street').width/2,ST.G-31);
+  street.lab=[];P('#6e2618',40,ST.G-30,3,30);P('#6e2618',58,ST.G-30,3,30);sign(street.name.slice(0,18)+' Street',50,ST.G-50,'big');
   for(const [i,b] of street.b.entries()){building(b,b.x,nf,t);
     const lx=b.x+b.bw+14;P('#2a2d4f',lx,ST.G-34,2,34);P(nf>.3?'#ffd98a':'#c9c2ad',lx-2,ST.G-36,6,3);
     if(nf>.3){const gl=sg.createRadialGradient(lx+1,ST.G-34,1,lx+1,ST.G-34,22);gl.addColorStop(0,'rgba(255,217,138,.25)');gl.addColorStop(1,'rgba(255,217,138,0)');sg.fillStyle=gl;sg.fillRect(lx-22,ST.G-56,46,50)}
     if(i===street.at){const by=Math.max(3,ST.G-b.bh-48)-(reduce?0:Math.round(Math.sin(t*.25)*2))+2;P('#ffd166',b.x+b.bw/2-1,by,3,7);P('#ffd166',b.x+b.bw/2-1,by+9,3,3)}}
-  P('#1a1020',street.end-10,ST.G-24,24,12);sg.fillStyle='#f4ecd2';sg.fillText('End',street.end-5,ST.G-15);P('#6e2618',street.end,ST.G-12,3,12);
+  sign('End',street.end+2,ST.G-26);P('#6e2618',street.end,ST.G-12,3,12);
   // pavement and road
   P('#6a6470',street.cam,ST.G,ST.W,8);for(let x=Math.floor(street.cam/16)*16;x<street.cam+ST.W;x+=16)P('#5a5460',x,ST.G,1,8);P('#8a8490',street.cam,ST.G,ST.W,1);
   P('#2a2a34',street.cam,ST.G+8,ST.W,22);for(let x=Math.floor(street.cam/24)*24;x<street.cam+ST.W;x+=24)P('#d8d0b8',x,ST.G+18,10,2);
   walker(street.x,t,street.moving,street.dir);
-  sg.restore();
+  sg.restore();syncLabels();
 }
 function stepStreet(){
   street.t++;const b=street.b[street.target];
