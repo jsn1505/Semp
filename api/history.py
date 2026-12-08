@@ -5,6 +5,7 @@ browser can measure volatility, correlations and beta from real data.
 
 GET /api/history?ping=1                      -> {"ok": true}
 GET /api/history?sectors=1                   -> sector proxy prices + FX, for calibrating the model
+GET /api/history?search=apple               -> matching Yahoo symbols (shares, ETFs, funds) for the ticker search box
 GET /api/history?items=[{"t":"RWE","n":"RWE","s":""}, ...]
                                              -> per-holding symbol, currency and weekly prices + FX + market
 Set MOCK=1 to return made-up data without calling Yahoo (for local testing).
@@ -119,6 +120,10 @@ def _mock_series(seed, vol=0.25, drift=0.07):
 def mock(q):
     if "ping" in q:
         return {"ok": True, "provider": "Mock data"}
+    if "search" in q:
+        t = q.get("search", [""])[0].strip().upper()[:8]
+        return {"results": [{"symbol": t + ".L", "name": t.title() + " Holdings plc", "type": "EQUITY", "exchange": "London", "sector": "Industrials"},
+                            {"symbol": t, "name": t.title() + " Global ETF", "type": "ETF", "exchange": "NYSEArca", "sector": ""}]}
     fx = {"USD": _mock_series("fx", 0.08, 0)}
     if "sectors" in q:
         vols = {"tech": .26, "comm": .22, "disc": .22, "stap": .14, "hlth": .16, "fin": .22, "indu": .2, "ener": .3, "matl": .21, "real": .22, "util": .17, "bond": .06, "gold": .15}
@@ -132,11 +137,34 @@ def mock(q):
     return {"items": res, "fx": fx, "market": {"symbol": MARKET, "currency": "USD", "prices": _mock_series(MARKET, .15)}}
 
 
+def search(yf, text):
+    """Ticker search for the build-a-portfolio box: shares, ETFs and funds that match the text."""
+    text = str(text or "").strip()[:40]
+    if len(text) < 2:
+        return {"results": []}
+    try:
+        quotes = yf.Search(text, max_results=10, news_count=0).quotes or []
+    except Exception:
+        quotes = []
+    out = []
+    for qu in quotes:
+        sym, kind = qu.get("symbol") or "", qu.get("quoteType")
+        if not sym or kind not in ("EQUITY", "ETF", "MUTUALFUND") or not SYM.match(sym):
+            continue
+        out.append({"symbol": sym, "name": qu.get("longname") or qu.get("shortname") or "", "type": kind,
+                    "exchange": qu.get("exchDisp") or qu.get("exchange") or "", "sector": qu.get("sectorDisp") or qu.get("sector") or ""})
+    suffix = lambda r: "." + r["symbol"].split(".", 1)[1] if "." in r["symbol"] else ""
+    out.sort(key=lambda r: PREF.index(suffix(r)) if suffix(r) in PREF else len(PREF))  # London listings first
+    return {"results": out[:8]}
+
+
 # ---------------- real data ----------------
 def live(q):
     import yfinance as yf
     if "ping" in q:
         return {"ok": True, "provider": "Yahoo Finance (yfinance)"}
+    if "search" in q:
+        return search(yf, q.get("search", [""])[0])
     if "sectors" in q:
         prices = download(yf, list(SECTOR_PROXIES.values()))
         fx = download(yf, ["GBPUSD=X"])
