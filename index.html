@@ -119,10 +119,16 @@ td small{display:block;color:var(--dim);font-size:13px;max-width:24ch;overflow:h
 .card p{margin:0 0 16px;color:var(--dim);font-size:15px}
 .mrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
 .mrow.head{font-size:13px;color:var(--dim);margin-bottom:4px;align-items:end}
-input{font:16px "Work Sans";background:#0c0e22;color:var(--ink);border:2px solid var(--line);padding:10px;min-height:44px;width:100%}
+input{font:16px "Work Sans",system-ui,sans-serif;background:#0c0e22;color:var(--ink);border:2px solid var(--line);padding:10px;min-height:44px;width:100%}
 input:focus{outline:none;border-color:var(--crt)}
 .x{appearance:none;background:none;border:2px solid var(--line);color:var(--dim);cursor:pointer;font:600 18px var(--ui);min-height:44px}
 .x:hover{color:var(--bad);border-color:var(--bad)}
+.mtabs{margin:4px 0 14px}
+.brow2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.3fr) minmax(0,.8fr) 3.6em 44px;gap:8px;margin-bottom:8px;align-items:center}
+.brow2.head{font-size:13px;color:var(--dim);margin-bottom:4px;align-items:end}.brow2 .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}
+.brow2 select{min-height:44px}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:640px){.brow2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;padding-bottom:10px;border-bottom:2px solid var(--line)}.brow2.head{display:none}.brow2 .h{grid-column:1/3}.brow2 .k{grid-column:1/2}.brow2 .a{grid-column:2/4}.brow2 .n{grid-column:1/-1;text-align:left}.brow2 .x{grid-row:1;grid-column:3}}
 .foot{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
 .foot .btn{min-height:52px;padding:12px 20px;font-size:18px}
 
@@ -133,7 +139,7 @@ svg .grid{stroke:#2d3163;stroke-width:1}svg .ax{fill:var(--dim);font:12px "Work 
 svg .start{stroke:#a9aed6;stroke-dasharray:4 4}svg .cross{stroke:#eef0ff;stroke-width:1;opacity:.6}svg circle{cursor:default}
 .controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:12px}
 .segs{display:flex;flex-wrap:wrap;gap:6px}
-.seg,.chip{appearance:none;background:#0c0e22;border:2px solid var(--line);color:var(--ink);font:500 15px "Work Sans";padding:8px 12px;min-height:44px;cursor:pointer}
+.seg,.chip{appearance:none;background:#0c0e22;border:2px solid var(--line);color:var(--ink);font:500 15px "Work Sans",system-ui,sans-serif;padding:8px 12px;min-height:44px;cursor:pointer}
 .seg.on{background:var(--crt);color:#10241a;border-color:#000;font-weight:600}
 .seg:focus-visible,.chip:focus-visible,.tol:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--crt);outline-offset:2px}
 .chip:hover,.seg:hover{border-color:var(--dim)}
@@ -161,7 +167,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:15px;min-height:32px}
 .symrow{grid-column:1/-1;display:grid;grid-template-columns:7em minmax(0,10em) minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--dim);margin:-2px 0 8px}
 .symrow input{min-height:36px;padding:6px 8px;font-size:14px;text-transform:uppercase}
 .crow small{display:block;color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow.unk .t{color:var(--warn)}
-select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px solid var(--line);padding:8px;min-height:40px;width:100%}
+select{font:15px "Work Sans",system-ui,sans-serif;background:#0c0e22;color:var(--ink);border:2px solid var(--line);padding:8px;min-height:40px;width:100%}
 .mrow2{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em 4.6em;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
 .mrow2 .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrow2 .n{text-align:right;font-variant-numeric:tabular-nums}.mrow2.head{color:var(--dim);font-size:13px;margin-bottom:4px}
 .pair{display:grid;gap:3px}.pair i{display:block;height:7px;min-width:1px}
@@ -216,7 +222,7 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
 
   <div class="actions">
     <button class="btn" id="uploadBtn">Upload portfolio<small>One or more .xlsx or .csv files, e.g. Trading 212 pies</small></button>
-    <button class="btn alt" id="manualBtn">Enter manually<small>Shares, buy price and today's price</small></button>
+    <button class="btn alt" id="manualBtn">Enter manually<small>Build a portfolio from a list, or enter shares and prices</small></button>
   </div>
   <input type="file" id="file" accept=".xlsx,.xls,.csv" multiple hidden>
   <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -299,10 +305,20 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh">
   <form class="card" id="mform" novalidate>
     <h2 id="mh">Your holdings</h2>
+    <div class="segs mtabs" role="group" aria-label="How to enter holdings"><button type="button" class="seg" data-mode="build">Build a portfolio</button><button type="button" class="seg" data-mode="shares">Shares and prices</button></div>
+    <div id="bmode">
+    <p>Pick each holding from the list (or type any ticker), choose what it is, and put in how much money. Good for trying out a portfolio before you buy.</p>
+    <datalist id="pickList"></datalist>
+    <div class="brow2 head"><span>Holding</span><span>What it is</span><span>Amount (£)</span><span class="n">Share</span><span></span></div>
+    <div id="brows"></div>
+    <div class="bfoot"><button type="button" class="ghost" id="addB">+ Add holding</button><span id="btot" class="fine" style="margin:0"></span></div>
+    </div>
+    <div id="smode">
     <p>One row per holding, with prices in your account currency. Today's price is optional, but without it there's no profit or loss to show.</p>
     <div class="mrow head"><span>Ticker</span><span>Name (optional)</span><span>Shares</span><span>Avg buy price</span><span>Today's price</span><span></span></div>
     <div id="mrows"></div>
     <button type="button" class="ghost" id="addRow">+ Add row</button>
+    </div>
     <div class="status err" id="mstatus"></div>
     <div class="foot">
       <button type="button" class="ghost" id="cancel">Cancel</button>
@@ -313,9 +329,9 @@ select{font:15px "Work Sans";background:#0c0e22;color:var(--ink);border:2px soli
 <div class="drop">Drop your file to load it</div>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="semp-data.js?v=20261203c"></script>
-<script src="semp-model.js?v=20261203c"></script>
-<script src="semp-live.js?v=20261203c"></script>
+<script src="semp-data.js?v=20261208a"></script>
+<script src="semp-model.js?v=20261208a"></script>
+<script src="semp-live.js?v=20261208a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -751,7 +767,7 @@ function analyse(p){
   const group=fn=>{const m={};hs.forEach(h=>{const k=fn(h);if(k)m[k]=(m[k]||0)+h.w});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
   const byPct=priced.filter(h=>h.cost>0).map(h=>({...h,pct:h.pl/h.cost})).sort((a,b)=>b.pct-a.pct);
   return {hs,tot,cost,pl,pCost,plPct:pCost?pl/pCost:null,pricedShare:priced.length/hs.length,
-    effN:1/sumsq,hhi:sumsq*10000,dups,top1:topN(1),top3:topN(3),top5:topN(5),tiny:hs.filter(h=>h.w<0.01).length,
+    built:!!p.built,effN:1/sumsq,hhi:sumsq*10000,dups,top1:topN(1),top3:topN(3),top5:topN(5),tiny:hs.filter(h=>h.w<0.01).length,
     fundW:hs.filter(h=>h.fund).reduce((s,h)=>s+h.w,0),countries:group(h=>h.country),
     ccys:group(h=>h.priceCcy||null),best:byPct.slice(0,3),worst:byPct.slice(-3).reverse().filter(h=>h.pct<0)};
 }
@@ -768,7 +784,7 @@ function notes(a){
   if(a.tiny>=4)n.push(['info',`${a.tiny} holdings are under 1% each. They add tracking work but barely move the result.`]);
   const us=a.countries.find(([c])=>c==='United States');if(us&&us[1]>0.7)n.push(['warn',`${pc(us[1])} is in US-listed companies, so dollar moves matter.`]);
   const deep=a.worst.filter(h=>h.pct<-0.2);if(deep.length)n.push(['info',`${deep.map(h=>h.ticker).join(', ')} ${deep.length>1?'are':'is'} down more than 20% on what you paid.`]);
-  if(a.plPct!==null&&a.pricedShare===1)n.push([a.pl>=0?'good':'info',`Overall you're ${a.pl>=0?'up':'down'} ${(Math.abs(a.plPct)*100).toFixed(1)}% on what you've put into today's holdings.`]);
+  if(!a.built&&a.plPct!==null&&a.pricedShare===1)n.push([a.pl>=0?'good':'info',`Overall you're ${a.pl>=0?'up':'down'} ${(Math.abs(a.plPct)*100).toFixed(1)}% on what you've put into today's holdings.`]);
   if(a.pricedShare<1)n.push(['info',`${Math.round((1-a.pricedShare)*a.hs.length)} holding${a.pricedShare<1-1/a.hs.length?'s have':' has'} no current price yet, so profit and loss is partial. Add prices with Edit holdings.`]);
   return n;
 }
@@ -790,8 +806,8 @@ function render(p,a){
   const pl=a.pricedShare>0?a.pl:null;
   $('tiles').innerHTML=[
     [money(a.tot,0),a.pricedShare===1?'Total value':'Value (cost where no price)'],
-    [money(a.cost,0),'Total invested'],
-    [pl===null?'—':(pl>0?'+':pl<0?'−':'')+money(Math.abs(pl),0),pl===null?'Profit/loss (needs prices)':'Profit/loss '+spct(a.plPct),cls(pl)],
+    ...(a.built?[]:[[money(a.cost,0),'Total invested']]),
+    ...(a.built?[]:[[pl===null?'—':(pl>0?'+':pl<0?'−':'')+money(Math.abs(pl),0),pl===null?'Profit/loss (needs prices)':'Profit/loss '+spct(a.plPct),cls(pl)]]),
     [a.hs.length,'Holdings'],
     [a.effN.toFixed(1),'Effective holdings'],
   ].map(([v,l,c])=>`<div class="tile"><div class="big ${c||''}">${esc(v)}</div><span>${esc(l)}</span></div>`).join('');
@@ -893,14 +909,80 @@ function addRow(h={}){
   q('.x').onclick=()=>{d.remove();if(!$('mrows').children.length)addRow()};
   $('mrows').appendChild(d);return d;
 }
-function openManual(){
+// ---- build-a-portfolio mode: pick holdings from a list, choose a type, enter an amount ----
+const PICK_FUNDS=[
+ ['VUAG','Vanguard S&P 500 UCITS ETF (Acc)','idx:sp500','VUAG.L'],['VUSA','Vanguard S&P 500 UCITS ETF (Dist)','idx:sp500','VUSA.L'],['CSPX','iShares Core S&P 500 UCITS ETF','idx:sp500','CSPX.L'],
+ ['VWRP','Vanguard FTSE All-World UCITS ETF (Acc)','idx:acwi','VWRP.L'],['VWRL','Vanguard FTSE All-World UCITS ETF (Dist)','idx:acwi','VWRL.L'],['SSAC','iShares MSCI ACWI UCITS ETF','idx:acwi','SSAC.L'],
+ ['SWDA','iShares Core MSCI World UCITS ETF','idx:world','SWDA.L'],['VHVG','Vanguard FTSE Developed World UCITS ETF','idx:world','VHVG.L'],
+ ['EQQQ','Invesco EQQQ Nasdaq-100 UCITS ETF','idx:ndx','EQQQ.L'],['CNX1','iShares Nasdaq 100 UCITS ETF','idx:ndx','CNX1.L'],
+ ['VUKE','Vanguard FTSE 100 UCITS ETF','idx:ftse100','VUKE.L'],['ISF','iShares Core FTSE 100 UCITS ETF','idx:ftse100','ISF.L'],['VMID','Vanguard FTSE 250 UCITS ETF','idx:ftse250','VMID.L'],
+ ['EMIM','iShares Core MSCI EM IMI UCITS ETF','idx:em','EMIM.L'],['VFEM','Vanguard FTSE Emerging Markets UCITS ETF','idx:em','VFEM.L'],
+ ['VEUR','Vanguard FTSE Developed Europe UCITS ETF','idx:europe','VEUR.L'],['VJPN','Vanguard FTSE Japan UCITS ETF','idx:japan','VJPN.L'],
+ ['VGL20','Vanguard LifeStrategy 20% Equity','idx:ls20',''],['VGL40','Vanguard LifeStrategy 40% Equity','idx:ls40',''],['VGL60','Vanguard LifeStrategy 60% Equity','idx:ls60',''],['VGL80','Vanguard LifeStrategy 80% Equity','idx:ls80',''],
+ ['IGLT','iShares Core UK Gilts UCITS ETF','idx:bond','IGLT.L'],['VGOV','Vanguard UK Gilt UCITS ETF','idx:bond','VGOV.L'],['AGGG','iShares Core Global Aggregate Bond UCITS ETF','idx:bond','AGGG.L'],
+ ['SGLN','iShares Physical Gold ETC','idx:gold','SGLN.L'],['CSH2','Amundi Smart Overnight Return (cash)','idx:cash','CSH2.L'],
+ ['NCLP','WisdomTree Uranium and Nuclear Energy UCITS ETF','idx:nuclear','NCLP.L'],['NUCG','VanEck Uranium and Nuclear Technologies UCITS ETF','idx:nuclear','NUCG.L'],
+ ['INRG','iShares Global Clean Energy UCITS ETF','idx:clean','INRG.L'],['INFR','iShares Global Infrastructure UCITS ETF','idx:infra','INFR.L'],
+ ['IITU','iShares S&P 500 Information Technology Sector UCITS ETF','idx:sec_tech','IITU.L'],['SEMI','iShares MSCI Global Semiconductors UCITS ETF','idx:sec_tech','SEMI.L'],
+ ['IUHC','iShares S&P 500 Health Care Sector UCITS ETF','idx:sec_hlth','IUHC.L'],['IUFS','iShares S&P 500 Financials Sector UCITS ETF','idx:sec_fin','IUFS.L'],['IWDP','iShares Developed Markets Property Yield UCITS ETF','idx:sec_real','IWDP.L']];
+const PICK=new Map();
+function buildPickList(){
+  if(PICK.size)return;
+  for(const [t,n,c,y] of PICK_FUNDS)PICK.set(t,{t,n,c,y});
+  for(const [t,sec] of Object.entries(DATA.STOCK)){const k=t.replace(/\.$/,'');if(!k||PICK.has(k)||/[.-]/.test(k))continue;PICK.set(k,{t:k,n:(DATA.NAMES||{})[k]||'',c:'stk:'+sec,y:''})}
+  const lab=v=>v.n?`${v.t} · ${v.n}`:`${v.t} · ${SECL[v.c.slice(4)]} company`;
+  $('pickList').innerHTML=[...PICK.values()].map(v=>`<option value="${esc(lab(v))}"></option>`).join('');
+}
+const typeOpts=sel=>`<optgroup label="Fund or index">${Object.entries(DATA.INDEX).map(([k,v])=>`<option value="idx:${k}"${'idx:'+k===sel?' selected':''}>${esc(v.label)}</option>`).join('')}</optgroup><optgroup label="Single company (sector)">${DATA.SECTORS.slice(0,11).map(([k,l])=>`<option value="stk:${k}"${'stk:'+k===sel?' selected':''}>${esc(l)}</option>`).join('')}</optgroup><option value="unk"${sel==='unk'?' selected':''}>Not sure</option>`;
+function pickFrom(raw){
+  const t=String(raw||'').split(' · ')[0].trim().toUpperCase(),v=PICK.get(t);
+  if(v)return {...v};
+  if(!t)return null;
+  const name=String(raw).includes(' · ')?String(raw).split(' · ').slice(1).join(' · '):'';
+  return {t,n:name,c:M.classify({ticker:t,name}),y:''};
+}
+function addB(h={}){
+  const d=document.createElement('div');d.className='brow2';
+  d.innerHTML=`<input class="h" list="pickList" aria-label="Holding" placeholder="Search, e.g. VUAG or Apple" autocomplete="off"><select class="k" aria-label="What it is">${typeOpts(h.cls||h.clsNow||'unk')}</select><input class="a" inputmode="decimal" aria-label="Amount in pounds" placeholder="£"><span class="n">–</span><button type="button" class="x" aria-label="Remove holding">×</button>`;
+  const q=c=>d.querySelector(c);
+  if(h.ticker){q('.h').value=h.name?`${h.ticker} · ${h.name}`:h.ticker;q('.a').value=h.value?String(Math.round(h.value*100)/100):''}
+  d.dataset.sym=h.symbol||'';d.dataset.t=h.ticker||'';
+  q('.h').addEventListener('change',()=>{const v=pickFrom(q('.h').value);if(!v||v.t===d.dataset.t)return;d.dataset.t=v.t;q('.h').value=v.n?`${v.t} · ${v.n}`:v.t;q('.k').value=v.c||'unk';d.dataset.sym=v.y||''});
+  q('.a').addEventListener('input',bTotals);
+  q('.x').onclick=()=>{d.remove();if(!$('brows').children.length)addB();bTotals()};
+  $('brows').appendChild(d);return d;
+}
+function bTotals(){
+  const rows=[...$('brows').children],amts=rows.map(r=>num(r.querySelector('.a').value)),tot=amts.reduce((s,v)=>s+v,0);
+  rows.forEach((r,i)=>r.querySelector('.n').textContent=tot&&amts[i]?PCT(amts[i]/tot,0):'–');
+  $('btot').textContent=tot?'Total '+money(tot,0):'';
+}
+let mMode='build';
+function setMode(m){mMode=m;$('bmode').hidden=m!=='build';$('smode').hidden=m!=='shares';document.querySelectorAll('.mtabs .seg').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('mstatus').textContent=''}
+document.querySelectorAll('.mtabs .seg').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);($(b.dataset.mode==='build'?'brows':'mrows').querySelector('input')||{focus(){}}).focus()});
+$('addB').onclick=()=>addB().querySelector('input').focus();
+function openManual(mode){
+  buildPickList();
+  $('brows').innerHTML='';
+  const hs=portfolio?.holdings?.length?portfolio.holdings:null;
+  (hs||[{},{},{}]).forEach(addB);bTotals();
+  setMode(mode||(portfolio&&!portfolio.built&&hs.some(h=>h.shares)?'shares':'build'));
   $('mrows').innerHTML='';$('mstatus').textContent='';
   (portfolio?.holdings?.length?portfolio.holdings:[{},{},{}]).forEach(addRow);
-  $('modal').classList.add('on');$('mrows').querySelector('input').focus();
+  $('modal').classList.add('on');$(mMode==='build'?'brows':'mrows').querySelector('input').focus();
 }
 const closeManual=()=>{$('modal').classList.remove('on');$('manualBtn').focus()};
 $('mform').addEventListener('submit',e=>{
   e.preventDefault();
+  if(mMode==='build'){
+    const rows=[...$('brows').children].map(r=>{const v=pickFrom(r.querySelector('.h').value);return v&&{...v,c:r.querySelector('.k').value,sym:r.dataset.sym,amt:num(r.querySelector('.a').value)}}).filter(Boolean);
+    if(!rows.length){$('mstatus').textContent='Add at least one holding.';return}
+    const bad=rows.find(r=>!(r.amt>0));if(bad){$('mstatus').textContent=bad.t+' needs an amount above zero.';return}
+    const holdings=mergeHoldings(rows.map(r=>({ticker:r.t,name:r.n,isin:'',shares:0,avg:0,price:0,cost:r.amt,value:r.amt,pl:0,priceKnown:true,cls:r.c==='unk'?undefined:r.c,symbol:r.sym||undefined})));
+    closeManual();
+    run({holdings,currency:'GBP',history:null,divs:null,built:true,source:'Portfolio you built',note:'Amounts only, so there’s no profit or loss to show'});
+    return;
+  }
   const rows=[...$('mrows').children].map(r=>{const v=c=>r.querySelector(c).value.trim();return {ticker:v('.t').toUpperCase(),name:v('.nm'),shares:num(v('.s')),avg:num(v('.a')),price:num(v('.p')),...JSON.parse(r.dataset.extra||'{}')}}).filter(h=>h.ticker||h.shares||h.avg);
   if(!rows.length){$('mstatus').textContent='Add at least one holding.';return}
   const bad=rows.find(h=>!h.ticker||!(h.shares>0)||!(h.avg>0));
@@ -917,7 +999,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('modal').class
 /* ---------- wiring ---------- */
 $('uploadBtn').onclick=()=>$('file').click();
 $('file').onchange=e=>{if(e.target.files.length)loadFile(e.target.files);e.target.value=''};
-$('manualBtn').onclick=openManual;$('editBtn').onclick=openManual;
+$('manualBtn').onclick=()=>openManual(portfolio&&portfolio.built?'build':portfolio?undefined:'build');$('editBtn').onclick=()=>openManual();
 $('replayBtn').onclick=()=>portfolio&&run(portfolio);
 $('resetBtn').onclick=()=>{portfolio=null;try{localStorage.removeItem('semp-portfolio')}catch{};$('resume').hidden=true;setStatus('');go('home')};
 /* ---------- pages: #home, #street, #breakdown ---------- */
