@@ -265,7 +265,7 @@ select{font:15px "Work Sans",system-ui,sans-serif;background:#0c0e22;color:var(-
       <div id="frMix"></div>
       <p class="fine">Expected returns are model equilibrium estimates, not forecasts. The frontier shows how risk and return trade off in this model. It isn't a recommendation to hold any particular mix.</p></div>
     <div class="tiles" id="tiles"></div>
-    <div class="panel"><h3>What stands out</h3><ul class="notes" id="notes"></ul></div>
+    <ul class="notes" id="notes" hidden style="display:none"></ul>
     <div class="panel"><h3>Sector concentration</h3><p class="fine" style="margin:0 0 12px">Funds are looked through to the companies they hold, using published index weights (dates shown below), so an S&amp;P 500 tracker counts mostly as technology.</p><div id="sectors"></div><div id="classify" style="margin-top:14px"></div></div>
     <div class="panel"><h3>Where your risk really comes from</h3>
       <p class="lead">Each holding’s share of your money next to its share of your portfolio’s ups and downs. A volatile holding that moves with everything else can be a small slice of the money but a big slice of the risk.</p>
@@ -332,9 +332,9 @@ select{font:15px "Work Sans",system-ui,sans-serif;background:#0c0e22;color:var(-
 <div class="drop">Drop your file to load it</div>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="semp-data.js?v=20261208c"></script>
-<script src="semp-model.js?v=20261208c"></script>
-<script src="semp-live.js?v=20261208c"></script>
+<script src="semp-data.js?v=20261208d"></script>
+<script src="semp-model.js?v=20261208d"></script>
+<script src="semp-live.js?v=20261208d"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
