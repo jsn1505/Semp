@@ -109,5 +109,29 @@ window.SEMP_DATA = (() => {
   // Other tickers and listings for the same company
   const ALIAS = { GOOG: 'GOOGL', 'BRK B': 'BRK.B', BRKB: 'BRK.B', 'BRK-B': 'BRK.B', TSMC: 'TSM', '2330': 'TSM', NOVOB: 'NOVO', 'NOVO-B': 'NOVO', NVO: 'NOVO', SHELL: 'SHEL', ASMLA: 'ASML', '7203': 'TM', TOYOTA: 'TM', '6758': 'SONY', SONYY: 'SONY', '0700': 'TCEHY', '005930': 'SMSN', '9988': 'BABA', HSBC: 'HSBA', AZNL: 'AZN', ULVRL: 'ULVR', UL: 'ULVR', BTI: 'BATS', GSKL: 'GSK', RIOL: 'RIO' };
   const NAMES = { NVDA: 'Nvidia', MSFT: 'Microsoft', AAPL: 'Apple', AMZN: 'Amazon', GOOGL: 'Alphabet (Google)', META: 'Meta', AVGO: 'Broadcom', TSLA: 'Tesla', 'BRK.B': 'Berkshire Hathaway', JPM: 'JPMorgan', LLY: 'Eli Lilly', V: 'Visa', NFLX: 'Netflix', XOM: 'Exxon Mobil', ORCL: 'Oracle', COST: 'Costco', PLTR: 'Palantir', AMD: 'AMD', TSM: 'TSMC', AZN: 'AstraZeneca', HSBA: 'HSBC', SHEL: 'Shell', ULVR: 'Unilever', REL: 'RELX', RIO: 'Rio Tinto', BATS: 'British American Tobacco', BP: 'BP', LSEG: 'London Stock Exchange Group', GSK: 'GSK', BARC: 'Barclays', RR: 'Rolls-Royce', TCEHY: 'Tencent', SMSN: 'Samsung', BABA: 'Alibaba', HDB: 'HDFC Bank', RELIANCE: 'Reliance', ASML: 'ASML', SAP: 'SAP', NESN: 'Nestlé', NOVO: 'Novo Nordisk', ROG: 'Roche', NOVN: 'Novartis', MC: 'LVMH', TM: 'Toyota', SONY: 'Sony', MUFG: 'Mitsubishi UFJ', HTHIY: 'Hitachi', MTU: 'Mitsubishi UFJ' };
-  return { SECTORS, INDEX, FUNDS, STOCK, SCENARIOS, TOP, ALIAS, NAMES };
+
+  // Where each index's companies are based (approximate % of the index, late 2026). 'XX' is everywhere else.
+  const COUNTRY = {
+    sp500:   { US: 100 },
+    ndx:     { US: 97, NL: 1, GB: 1, XX: 1 },
+    ftse100: { GB: 100 }, ftse250: { GB: 100 },
+    acwi:    { US: 64, JP: 5, GB: 3.3, CN: 3, CA: 2.8, FR: 2.3, TW: 2.2, CH: 2, DE: 2.1, IN: 1.7, AU: 1.6, KR: 1.3, NL: 1.1, ES: .8, SE: .8, IT: .7, DK: .5, BR: .5, XX: 4.3 },
+    world:   { US: 71, JP: 5.4, GB: 3.4, CA: 3, FR: 2.6, DE: 2.4, CH: 2.2, AU: 1.6, NL: 1.2, ES: .9, SE: .9, IT: .8, DK: .6, XX: 4 },
+    em:      { CN: 26, TW: 20, IN: 17, KR: 11, BR: 4, SA: 3.5, ZA: 3, MX: 2, XX: 13.5 },
+    japan:   { JP: 100 },
+    europe:  { GB: 22, FR: 15, DE: 14, CH: 14, NL: 7, SE: 5, IT: 5, ES: 5, DK: 4, XX: 9 },
+    nuclear: { US: 50, CA: 20, JP: 8, KR: 7, KZ: 4, FR: 3, XX: 8 },
+    clean:   { US: 40, ES: 10, DK: 8, CN: 8, IN: 5, DE: 5, XX: 24 },
+    infra:   { US: 55, CA: 10, ES: 7, AU: 6, FR: 5, GB: 5, XX: 12 },
+  };
+  // Home country of common non-US shares (everything else in STOCK is treated as US)
+  const HOME = {
+    GB: 'ITV AUTO VOD BT.A WPP PSON BRBY NXT KGF WTB IHG CCL PSN BDEV TW. BKG ENT FLTR JD. ULVR DGE BATS IMB TSCO SBRY RKT ABF CCH HLN AZN GSK SN. HIK MNG STJ ICG BEZ HSX INVP PSH HSBA BARC LLOY NWG STAN LGEN AV. PRU LSEG III ADM PHNX SDR ABDN IGG HL. ITM CWR DPLM HWDN BAB IMI RR. IAG EZJ REL EXPN CPG BNZL ITRK WEIR SMIN RTO AHT BP. SHEL HBR RIO GLEN AAL ANTO FRES MNDI SMDS JMAT CRDA LAND BLND SGRO UTG LMP NG. SSE UU. SVT CNA GRP TRIG UKW NESF FSFL BSIF JLEN SGE BA. RMV INF BP',
+    DE: 'SAP IFX ADS PUM VOW3 BMW MBG BAYN SIE SIE.DE SIEGY ALV MUV2 DB DTE BAS EOAN RWE RHM', FR: 'STMPA CAP DSY MC RMS KER RNO AIR SAF SU BNP GLE ENGI TTE OR BN CA ORA VIV EDV SAN.PA',
+    NL: 'ADYEN ASML INGA ABN HEIA PHIA STLA ING', ES: 'ITX BBVA SAN IBE REP ELE ANE TEF', IT: 'ISP UCG ENI E ENEL RACE', CH: 'NESN NSRGY NOVN NVS ROG RHHBY UBS CS ZURN ABBN',
+    DK: 'NOVO NVO VWS VWDRY ORSTED DNNGY DSV', FI: 'NOKIA KNEBV', SE: 'ERIC', AT: 'VER', PT: 'EDP EDPR GALP', NO: 'EQNR', BE: 'ABI',
+    JP: 'TM HMC SONY', CN: 'BABA PDD JD NIO XPEV LI BIDU NTES TME', TW: 'TSM', KR: 'SMSN', IN: 'INFY WIT HDB', BR: 'VALE PBR',
+    CA: 'SHOP CCJ NXE DNN BEP BEPC CNQ SU.TO RY TD ENB CP CNR BN BAM', AU: 'BHP', KZ: 'KAP',
+  };
+  return { SECTORS, INDEX, FUNDS, STOCK, SCENARIOS, TOP, ALIAS, NAMES, COUNTRY, HOME };
 })();
