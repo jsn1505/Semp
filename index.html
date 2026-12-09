@@ -93,6 +93,9 @@ dl.kv dt{color:var(--dim)}dl.kv dd{margin:0;text-align:right;font-variant-numeri
 .rcrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 9.5em;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
 .rcrow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rcrow .n{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--dim)}.rcrow .n b{color:var(--ink);font-weight:600}
 .rcbars .bar{height:9px}.rcbars .bar+.bar{margin-top:2px}
+.crt{position:relative;background:#04140b;border:4px solid #000;box-shadow:0 0 0 3px #1f5a3a,inset 0 0 40px #000}
+.crt canvas{display:block;width:100%;height:auto;aspect-ratio:1134/513;image-rendering:auto;cursor:crosshair;touch-action:pan-y}
+.crtread{position:absolute;left:14px;right:14px;bottom:10px;font:400 clamp(14px,2.2vw,20px)/1.2 var(--ui);color:#b6ffcb;text-shadow:0 0 8px #5cf08a88;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ovl{width:100%;border-collapse:collapse;font-size:14.5px}.ovl th,.ovl td{padding:6px 4px;border-bottom:2px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.ovl th:first-child,.ovl td:first-child{text-align:left}.ovl th{color:var(--dim);font-weight:500;font-size:13px}
 @media (max-width:640px){.rcrow{grid-template-columns:minmax(0,6em) minmax(0,1fr) 8em}}
 .meter{position:relative;height:16px;background:linear-gradient(90deg,var(--bad),var(--warn) 35%,var(--crt) 70%);border:3px solid #000;margin:10px 0 4px}
@@ -267,6 +270,11 @@ select{font:15px "Work Sans",system-ui,sans-serif;background:#0c0e22;color:var(-
     <div class="tiles" id="tiles"></div>
     <ul class="notes" id="notes" hidden style="display:none"></ul>
     <div class="panel"><h3>Sector concentration</h3><p class="fine" style="margin:0 0 12px">Funds are looked through to the companies they hold, using published index weights (dates shown below), so an S&amp;P 500 tracker counts mostly as technology.</p><div id="sectors"></div><div id="classify" style="margin-top:14px"></div></div>
+    <div class="panel"><h3>Where in the world your money is</h3>
+      <p class="lead" id="geoLead"></p>
+      <div class="crt"><canvas id="geoMap" width="1134" height="513" role="img" aria-label="World map with the countries your money is invested in lit up"></canvas><div class="crtread" id="geoRead"></div></div>
+      <div id="geoList" style="margin-top:14px"></div>
+      <p class="fine" id="geoNote"></p></div>
     <div class="panel"><h3>Where your risk really comes from</h3>
       <p class="lead">Each holding’s share of your money next to its share of your portfolio’s ups and downs. A volatile holding that moves with everything else can be a small slice of the money but a big slice of the risk.</p>
       <div id="rc"></div><div class="legend"><span><i style="background:#e76624"></i>Share of risk</span><span><i style="background:#9cd8ff"></i>Share of money</span></div></div>
@@ -332,9 +340,9 @@ select{font:15px "Work Sans",system-ui,sans-serif;background:#0c0e22;color:var(-
 <div class="drop">Drop your file to load it</div>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="semp-data.js?v=20261208d"></script>
-<script src="semp-model.js?v=20261208d"></script>
-<script src="semp-live.js?v=20261208d"></script>
+<script src="semp-data.js?v=20261209a"></script>
+<script src="semp-model.js?v=20261209a"></script>
+<script src="semp-live.js?v=20261209a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -819,7 +827,6 @@ function render(p,a){
   $('conc').innerHTML=`<div class="meter" role="img" aria-label="Effective holdings ${a.effN.toFixed(1)} on a scale from concentrated to diversified"><i style="left:${pos}%"></i></div><div class="mlab"><span>Concentrated</span><span>Diversified</span></div><div style="height:14px"></div>`+
     kv([['Largest holding',a.hs[0].ticker+' · '+pct(a.top1)],['Top 3',pct(a.top3)],['Top 5',pct(a.top5)],['Effective holdings (1 ÷ Σ weight²)',a.effN.toFixed(1)],['HHI concentration index',Math.round(a.hhi).toLocaleString('en-GB')],['Holdings under 1%',String(a.tiny)]]);
   let mix=`<p class="fine" style="margin:0 0 8px">Funds and ETFs vs single companies</p>`+brows([['Funds and ETFs',a.fundW],['Single companies',1-a.fundW]]);
-  if(a.countries.length)mix+=`<p class="fine" style="margin:16px 0 8px">Where each listing is registered (ISIN). Funds show their home, not what they hold.</p>`+brows(a.countries.slice(0,6));
   if(a.ccys.length)mix+=`<p class="fine" style="margin:16px 0 8px">Trading currency</p>`+brows(a.ccys.slice(0,4));
   $('mix').innerHTML=mix;
   let r3='';
@@ -1106,7 +1113,7 @@ function analyseAdv(p){
 
 function renderAdv(p){
   A=analyseAdv(p);
-  renderSectors(p);try{renderDiversify(p)}catch(e){console.warn(e)}renderRisk();renderFrontier();renderSim();buildStreet(p);
+  renderSectors(p);try{renderGeo(p)}catch(e){console.warn(e)}try{renderDiversify(p)}catch(e){console.warn(e)}renderRisk();renderFrontier();renderSim();buildStreet(p);
   const L=p.live;$('dataLine').textContent=L&&L.measured?`Risk measured from price history for ${L.measured} of ${L.n} holdings (data: ${L.provider||'Yahoo Finance'}${L.sectors?'; sector figures measured too':''}).`:window.SEMP_LIVE&&SEMP_LIVE.available===false?'Price data is off here, so risk uses built-in sector assumptions.':'';
   const top=M.K.map((k,i)=>[k,A.ex.shown[i]]).filter(([k])=>!['bond','gold','cash'].includes(k)).sort((a,b)=>b[1]-a[1])[0];
   const li=document.createElement('li');
@@ -1134,6 +1141,62 @@ function renderSectors(p){
   $('classify').querySelectorAll('select').forEach(s=>s.onchange=()=>{p.holdings[+s.dataset.i].cls=s.value;save(p);refresh(p)});
   $('classify').querySelectorAll('input.sym').forEach(el=>el.onchange=async()=>{const h=p.holdings[+el.dataset.i],v=el.value.trim().toUpperCase();if(v&&!/^[A-Z0-9.\-^=]{1,20}$/.test(v))return;h.symbol=v||undefined;setStatus('Fetching '+(v||h.ticker)+'\u2026');await SEMP_LIVE.enrich(p);save(p);refresh(p);setStatus('')});
 }
+/* ---- where in the world: country look-through on a CRT dot map ---- */
+const GEO={codes:"ARCACLCNTWCOCZDKFIFRDEGRHUINIDIEILITJPKZKRKWMYMXNLNZNGNOPEPHPLPTQARUSAVNZAESSECHTHAETREGGBUSAUBRATBE",rows:["..............................................................................................................................", "...........................................bbbbb....####......................................................................", "........................................b.bbb.############........BB...................H......................................", "..................................b.......b.....##########...................HH.......HHHHH......HH...........................", "...............................bbbbb.bb.bb.......#######.........................H..HHHHHHHHHHHH...H..........................", "....................TTTTTb..b.b.bbbb....b..bb....#######............BBiH.........H.HHHHHHHHHHHHHHHHHHHHHH.H.HH................", "..............HH...TTTTTbbbbbbbbbbbbbbb....bbb..#####..............MMiiH.H..HHHHHH.HHHHHHHHHHHHHHHHHHHHHHHHHHHHH..............", "..................TTTTT.bbbbbbbbbbbbbb.....bb...###......#........MM.iiHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............", "................TTTTTTTbbbbbbbbbbbbb.....b.......##.............BB.M.iiHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...HH..............", ".................T.....Tbbbbbbbbbbbb....bbbbb................S....MM..#HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....H................", "........................bbbbbbbbbbbbb...bbbbb................S...hh..###HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......HH...............", "........................bbbbbbbbbbbbbb.bbbbbbb..............p.S..kkEEE##.HHHHHHHH.tttt.HHHHHHHHHHHH..HHHH.....H...............", "........................bbbbbbbbbbbbbbbbbbbbbb...............S.jXkkgEE####HHHHtttttttttttHH.H#HHHHH.ddHHHH....................", ".........................TTTTTTTTTT.bbbbb.b..b................jjjkkW#m.####HH.tttttttttttt.########ddddddH....................", "........................TTTTTTTTTTTTTbbbb.bb...................jjrr.#.##.H.HHH..t.tttttttdd.#######.dddddH....................", ".......................TTTTTTTTTTTTT.bTT....................LL.j..r...##.....H..t###tt..tddddd####dddddd.H..s.................", ".......................TTTTTTTTTTTTTTTT.....................FLL.....r#lQQQQQQ##.#######.ddddddddddddddd.#...s.................", ".......................TTTTTTTTTTTTTTT.......................LL.......l.QQQQQ##...##.##dddddddddddddd...u.....................", ".......................TTTTTTTTTTTTTTT.........................###.........#.#########.#.ddddddddddddd...u..s.................", "........................TTTTTTTTTTTT........................#####.#........#############ndddddddddddddd...s...................", ".........................xx.TTTTTTT.........................#.#######.#RRR..I###########nndddddddddddddd......................", "........................xxxxxT.....T.......................############RRR.IIII.#######nnn##ddn.dddddddd......................", "..........................xxx......T......................#.###########RRR.IIIII..#####nnnnnn.n#.ddddddd......................", "..........................xxx............................##############.RRR.IIIIIP#...nnnnnnn#.##dddddd.......................", "...........................xx...x...#....................########.#####.####.IIIII#.....nnnnn..##.JJ..........................", "...........................xxx.x......#..................###################.III##......nnnn....#O#...........................", ".............................xx..........................###################..###.......nnn......OO#..........................", "................................##........................######.##########.#.#..........nn.......O#J.........................", ".................................#...f#...................######AAAA######.##...#........nn......#.#J.....D...................", "...................................#f#####................#####.AAA##.#.######.#.................O............................", "....................................ff.####................####.AA##############..................O...........................", "....................................fff#.V.#j.....................#######..##.#..................ow....w......................", "...................................fffV#VV.VV.....................#.#####.####....................o....o......................", "...................................#Cf.VVVVVVV....................########.###....................o..ooo.....o................", "...................................CCCVVVVVVVVVVV..................#.########......................o...o.o.o..oo..............", "..................................CCCVVVVVVVVVVVVV...................#######...................................o##.#..........", "...................................CCVVVVVVVVVVVVVV.................#####.###...................................#.#...........", "....................................CCV#VVVVVVVVVV..................######.##.................................................", "....................................CCC##VVVVVVVV..................###.######...............................UU..U.............", ".....................................CC###VVVVVVV..................###.######..#..........................UUUU..U.............", ".......................................####VVVVVV..................###.#####..##.........................UUUUUUUU.............", ".......................................####VVVVVV...................####.##...##........................UUUUUUUUUU............", ".......................................caa##VVVV....................####KK#...#.......................UUUUUUUUUUUUU...........", ".......................................caaa#.V......................###.KK............................UUUUUUUUUUUUU...........", ".......................................aaaaaVV......................##KKKK............................UUUUUUUUUUUUU...........", ".......................................aaaa.VV.......................KKKK.............................UUUUUUUUUUUU............", "........................................aaa.#........................KKK..............................UU....UUUUUU............", ".......................................caaaa.................................................................UUUU.............", ".......................................caaaa.................................................................UU.........z.....", ".......................................caaa...................................................................................", "........................................aa....................................................................................", ".......................................caa..........................................................................z.........", "........................................aa....................................................................................", "........................................aa....................................................................................", "..............................................................................................................................", "..........................................c...................................................................................", ".............................................................................................................................."],step:9};
+const CNAME={"US": "United States", "GB": "United Kingdom", "JP": "Japan", "CN": "China", "CA": "Canada", "FR": "France", "TW": "Taiwan", "DE": "Germany", "IN": "India", "CH": "Switzerland", "KR": "South Korea", "AU": "Australia", "NL": "Netherlands", "DK": "Denmark", "SE": "Sweden", "IT": "Italy", "ES": "Spain", "BR": "Brazil", "SA": "Saudi Arabia", "ZA": "South Africa", "MX": "Mexico", "KZ": "Kazakhstan", "IE": "Ireland", "FI": "Finland", "AT": "Austria", "PT": "Portugal", "NO": "Norway", "BE": "Belgium", "RU": "Russia", "ID": "Indonesia", "TH": "Thailand", "MY": "Malaysia", "PH": "Philippines", "IL": "Israel", "AE": "UAE", "QA": "Qatar", "CL": "Chile", "CO": "Colombia", "PE": "Peru", "TR": "Turkey", "PL": "Poland", "GR": "Greece", "CZ": "Czechia", "HU": "Hungary", "NZ": "New Zealand", "EG": "Egypt", "VN": "Vietnam", "AR": "Argentina", "NG": "Nigeria", "KW": "Kuwait", "HK": "Hong Kong", "XX": "Other countries", "??": "Not known"};
+const SUFFIX={L:'GB',IL:'GB',DE:'DE',F:'DE',PA:'FR',AS:'NL',MI:'IT',MC:'ES',VI:'AT',SW:'CH',CO:'DK',ST:'SE',HE:'FI',BR:'BE',LS:'PT',IR:'IE',OL:'NO',TO:'CA',V:'CA',T:'JP',HK:'HK',AX:'AU',KS:'KR',TW:'TW',NS:'IN',BO:'IN',SA:'BR'};
+let HOMEMAP=null;
+function homeOf(h){
+  const sym=String(h.liveSymbol||h.symbol||'');if(sym.includes('.')){const c=SUFFIX[sym.split('.').pop().toUpperCase()];if(c)return c}
+  if(h.isin&&/^[A-Z]{2}/.test(h.isin)&&!/^(IE|LU)/.test(h.isin))return h.isin.slice(0,2);
+  if(!HOMEMAP){HOMEMAP={};for(const [c,l] of Object.entries(DATA.HOME||{}))for(const t of l.split(' '))HOMEMAP[t]=c}
+  const t=String(h.ticker||'').toUpperCase();if(HOMEMAP[t])return HOMEMAP[t];if(HOMEMAP[t.replace(/\.$/,'')])return HOMEMAP[t.replace(/\.$/,'')];
+  if(/\.$/.test(t))return 'GB'; // Trading 212 marks some London tickers with a trailing dot
+  return sym&&!sym.includes('.')?'US':(DATA.STOCK[t]||DATA.STOCK[t.replace(/\.$/,'')])?'US':'??';
+}
+function geoOf(p){
+  const out={},add=(c,v,h)=>{const o=out[c]=out[c]||{w:0,h:new Set()};o.w+=v;if(h)o.h.add(h)};let other=0;
+  for(const h of p.holdings){const w=h.value/A.tot,c=h.clsNow||'unk';
+    if(c.startsWith('idx:')){let k=c.slice(4),eq=1;
+      if(['bond','gold','cash'].includes(k)){other+=w;continue}
+      if(/^ls\d/.test(k)){eq=1-((h.map[M.idx.bond]||0)+(h.map[M.idx.cash]||0));other+=w*(1-eq);k='acwi'}
+      if(k.startsWith('sec_'))k='sp500';
+      const C=(DATA.COUNTRY||{})[k];if(!C){add('??',w*eq,h.ticker);continue}
+      for(const [cc,v] of Object.entries(C))add(cc,w*eq*v/100,h.ticker)}
+    else if(c==='unk'&&h.isFund)add('??',w,h.ticker);
+    else add(homeOf(h),w,h.ticker)}
+  return {list:Object.entries(out).map(([c,o])=>({c,w:o.w,via:[...o.h]})).filter(r=>r.w>.0005).sort((a,b)=>(a.c==='XX'||a.c==='??')-(b.c==='XX'||b.c==='??')||b.w-a.w),other};
+}
+const geo={data:null,hover:null,t:0};
+function renderGeo(p){
+  const g=geoOf(p),eq=g.list.reduce((s,r)=>s+r.w,0),real=g.list.filter(r=>r.c!=='XX'&&r.c!=='??'),top=real[0];
+  geo.data={map:Object.fromEntries(g.list.map(r=>[r.c,r])),eq};geo.hover=null;
+  const n=real.filter(r=>r.w>=.005).length;
+  $('geoLead').innerHTML=top?`Once funds are looked through, your shares are in <b>${n}</b> ${n===1?'country':'countries'} with at least 0.5% each. <b>${esc(CNAME[top.c]||top.c)}</b> is the biggest at <b>${PCT(top.w/eq,0)}</b> of your shares${top.w/eq>.7?', so most of your money rides on one country’s economy, currency and stock market.':top.w/eq>.5?', more than half.':'.'}`:'No shares to place on the map.';
+  $('geoList').innerHTML=g.list.slice(0,10).map(r=>`<div class="brow"><span class="t">${esc(CNAME[r.c]||r.c)}</span><div class="bar"><i style="width:${(r.w/g.list[0].w*100).toFixed(1)}%;background:${r.c==='XX'||r.c==='??'?'#4a4f78':'#5cf08a'}"></i></div><span class="n">${PCT(r.w/eq)}</span></div>`).join('')+(g.list.length>10?`<p class="fine" style="margin:4px 0 0">and ${g.list.length-10} more</p>`:'');
+  $('geoNote').textContent=`Percentages are of the money in shares and share funds${g.other>.005?` (${PCT(g.other,0)} in bonds, gold and cash isn’t on the map)`:''}. Funds use approximate country weights for the index they track; single shares count as the country they’re listed in.`;
+  drawGeo();
+}
+function drawGeo(){
+  const cv=$('geoMap');if(!cv||!geo.data)return;const g=cv.getContext('2d'),W=cv.width,H=cv.height,S=GEO.step,AL='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const top=Math.max(...Object.values(geo.data.map).map(r=>r.w),.01);
+  g.fillStyle='#04140b';g.fillRect(0,0,W,H);
+  GEO.rows.forEach((row,ry)=>{for(let rx=0;rx<row.length;rx++){const ch=row[rx];if(ch==='.')continue;
+    const c=ch==='#'?null:GEO.codes.substr(AL.indexOf(ch)*2,2),r=c&&geo.data.map[c],x=rx*S+S/2,y=ry*S+S/2;
+    if(r){const v=Math.min(1,Math.sqrt(r.w/top)),hov=geo.hover===c;
+      g.fillStyle=`rgba(92,240,138,${hov?.25:.12})`;g.beginPath();g.arc(x,y,7,0,7);g.fill();
+      g.fillStyle=hov?'#eaffef':`rgba(140,255,170,${.5+.5*v})`;g.beginPath();g.arc(x,y,3.3,0,7);g.fill()}
+    else{g.fillStyle=geo.hover&&c===geo.hover?'rgba(92,240,138,.45)':'rgba(92,240,138,.2)';g.beginPath();g.arc(x,y,2.2,0,7);g.fill()}}});
+  for(let y=0;y<H;y+=3){g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,y,W,1)}
+  const list=Object.entries(geo.data.map).filter(([c])=>c!=='XX'&&c!=='??').sort((a,b)=>b[1].w-a[1].w);
+  const h=geo.hover&&geo.data.map[geo.hover];
+  $('geoRead').textContent=h?`> ${(CNAME[geo.hover]||geo.hover).toUpperCase()}  ${PCT(h.w/geo.data.eq)}  via ${h.via.slice(0,4).join(', ')}${h.via.length>4?'…':''}`:geo.hover?`> ${(CNAME[geo.hover]||geo.hover).toUpperCase()}  0%`:'> '+list.slice(0,5).map(([c,r])=>`${c} ${PCT(r.w/geo.data.eq,0)}`).join('  ');
+}
+(()=>{const cv=$('geoMap'),AL='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const at=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*cv.width,y=(e.clientY-b.top)/b.height*cv.height,S=GEO.step;
+    let best=null,bd=1e9;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const ry=Math.floor(y/S)+dy,rx=Math.floor(x/S)+dx,ch=GEO.rows[ry]&&GEO.rows[ry][rx];if(!ch||ch==='.'||ch==='#')continue;const d=(rx*S+S/2-x)**2+(ry*S+S/2-y)**2;if(d<bd){bd=d;best=GEO.codes.substr(AL.indexOf(ch)*2,2)}}return best};
+  const mv=e=>{const c=at(e);if(c!==geo.hover){geo.hover=c;drawGeo()}};
+  cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.addEventListener('pointerleave',()=>{geo.hover=null;drawGeo()});})();
 /* ---- risk contribution and hidden overlap ---- */
 const normT=t=>{let k=String(t||'').toUpperCase().replace(/_[A-Z]{2}_EQ$/,'').replace(/\.[A-Z]{1,2}$/,'').trim();return (DATA.ALIAS||{})[k]||k};
 function overlapOf(p){
